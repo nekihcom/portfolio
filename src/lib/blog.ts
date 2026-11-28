@@ -16,7 +16,10 @@ export async function getPosts(): Promise<Post[]> {
 		getCategories(),
 	]);
 	const ids = new Set(categories.map((c) => c.id));
-	const unknown = posts.filter((p) => !ids.has(p.data.category));
+	// Category が未設定の記事は、一覧と記事ページにだけ出す（カテゴリ別ページには出ない）
+	const unknown = posts.filter(
+		(p) => p.data.category !== undefined && !ids.has(p.data.category),
+	);
 	if (unknown.length > 0) {
 		const detail = unknown.map((p) => `${p.id}: ${p.data.category}`).join(', ');
 		throw new Error(
@@ -30,8 +33,9 @@ export async function getPosts(): Promise<Post[]> {
 
 export function findCategory(
 	categories: Category[],
-	id: string,
-): Category['data'] & { id: string } {
+	id: string | undefined,
+): (Category['data'] & { id: string }) | undefined {
+	if (id === undefined) return undefined;
 	// getPosts で存在を検証済みのため、見つからないのはこの関数の誤用である
 	const category = categories.find((c) => c.id === id);
 	if (!category) throw new Error(`未定義のカテゴリ: ${id}`);

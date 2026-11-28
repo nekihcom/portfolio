@@ -79,7 +79,7 @@ const blog = defineCollection({
 	loader: notionLoader(),
 	schema: z.object({
 		title: z.string(),
-		category: z.string(),
+		category: z.string().optional(),
 		description: z.string(),
 		publishedAt: z.coerce.date(),
 		updatedAt: z.coerce.date(),
