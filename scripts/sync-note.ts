@@ -93,6 +93,17 @@ export async function fetchItems(): Promise<NoteItem[]> {
 // note 独自の figure（画像・埋め込み）を、Markdown 変換で崩れない形に置き換える。
 // 埋め込みは URL だけの段落にし、Notion のブロックにしたあとでブックマークに変える
 function normalizeBody(body: HTMLElement): Set<string> {
+	// 目次は note のページ内リンク（#見出しID）の集まりで、Notion では使えず見出しとも重複するため除く
+	for (const toc of body.querySelectorAll('details')) {
+		if (toc.querySelector('[id^="toc_item_"]')) toc.remove();
+	}
+	// Notion は http(s) 以外のリンクを受け付けないため、それ以外のリンクは文字だけを残す
+	for (const a of body.querySelectorAll('a')) {
+		if (!/^https?:\/\//.test(a.getAttribute('href') ?? '')) {
+			a.replaceWith(a.innerHTML);
+		}
+	}
+
 	const embeds = new Set<string>();
 	for (const figure of body.querySelectorAll('figure')) {
 		const embedUrl = figure.getAttribute('data-src');
@@ -220,16 +231,22 @@ async function createPage(
 	dataSourceId: string,
 	article: NoteArticle,
 ) {
+	// 本文の追加で失敗したとき、次回の実行で上書きし直されるよう NoteHash は空で作り、最後に入れる
 	const page = await notion.pages.create({
 		parent: { type: 'data_source_id', data_source_id: dataSourceId },
 		properties: {
 			...syncedProperties(article),
+			[PROP.noteHash]: { rich_text: [] },
 			[PROP.slug]: { rich_text: richText(article.key) },
 			[PROP.status]: { status: { name: PUBLISHED } },
 			[PROP.noteKey]: { rich_text: richText(article.key) },
 		},
 	});
 	await appendBlocks(notion, page.id, article.blocks);
+	await notion.pages.update({
+		page_id: page.id,
+		properties: { [PROP.noteHash]: { rich_text: richText(article.hash) } },
+	});
 }
 
 async function updatePage(
