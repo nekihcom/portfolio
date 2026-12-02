@@ -63,7 +63,11 @@ function readPost(page: PageObjectResponse) {
 	const post = {
 		title: plainText(p[PROP.title]).trim(),
 		slug: plainText(p[PROP.slug]).trim(),
-		category: category?.type === 'select' ? (category.select?.name ?? '') : '',
+		// note から同期した記事は Category が未設定のまま公開されるため、任意項目として扱う
+		category:
+			category?.type === 'select'
+				? category.select?.name || undefined
+				: undefined,
 		description: plainText(p[PROP.description]).trim(),
 		publishedAt:
 			publishedAt?.type === 'date' ? publishedAt.date?.start : undefined,
@@ -75,7 +79,6 @@ function readPost(page: PageObjectResponse) {
 		[
 			[PROP.title, post.title],
 			[PROP.slug, post.slug],
-			[PROP.category, post.category],
 			[PROP.publishedAt, post.publishedAt],
 		] as const
 	)

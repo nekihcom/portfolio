@@ -1,0 +1,32 @@
+name: Note Sync
+
+on:
+  # 06:00 JST のデプロイより前に Notion へ反映しておく
+  schedule:
+    - cron: '30 20 * * *' # 毎日 05:30 JST
+  workflow_dispatch:
+
+concurrency:
+  group: note-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.23.5'
+          cache: npm
+
+      - run: npm ci
+
+      - run: npm run sync:note
+        env:
+          # ビルド用の NOTION_TOKEN は読み取り専用のため、書き込み用のトークンを別に使う
+          NOTION_SYNC_TOKEN: ${{ secrets.NOTION_SYNC_TOKEN }}
+          NOTION_DATA_SOURCE_ID: ${{ secrets.NOTION_DATA_SOURCE_ID }}

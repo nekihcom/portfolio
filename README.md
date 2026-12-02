@@ -10,14 +10,16 @@ Notion の設定がなくてもビルドは通る（記事 0 件になる）。�
 
 次のプロパティを持つデータベースを作る。プロパティ名は大文字・小文字を含めて一致させる（`src/lib/notion/loader.ts` の `PROP` で変更できる）。
 
-| プロパティ  | 種類       | 必須 | 内容                                                                    |
-| ----------- | ---------- | ---- | ----------------------------------------------------------------------- |
-| Title       | タイトル   | ○    | 記事タイトル                                                            |
-| Slug        | テキスト   | ○    | URL（`/blog/<Slug>`）。英小文字・数字・ハイフンのみ。記事間で重複不可   |
-| Category    | セレクト   | ○    | カテゴリ。選択肢名は `src/data/categories.yaml` の `id` と一致させる    |
-| Description | テキスト   |      | 一覧に出す概要と、記事ページの meta description                         |
-| PublishedAt | 日付       | ○    | 公開日。一覧はこの降順に並ぶ                                            |
-| Status      | ステータス | ○    | `Published` の記事だけを公開する。下書きは `Draft` など別の値にしておく |
+| プロパティ  | 種類       | 必須 | 内容                                                                                                           |
+| ----------- | ---------- | ---- | -------------------------------------------------------------------------------------------------------------- |
+| Title       | タイトル   | ○    | 記事タイトル                                                                                                   |
+| Slug        | テキスト   | ○    | URL（`/blog/<Slug>`）。英小文字・数字・ハイフンのみ。記事間で重複不可                                          |
+| Category    | セレクト   |      | カテゴリ。選択肢名は `src/data/categories.yaml` の `id` と一致させる。未設定の記事は一覧と記事ページにだけ出る |
+| Description | テキスト   |      | 一覧に出す概要と、記事ページの meta description                                                                |
+| PublishedAt | 日付       | ○    | 公開日。一覧はこの降順に並ぶ                                                                                   |
+| Status      | ステータス | ○    | `Published` の記事だけを公開する。下書きは `Draft` など別の値にしておく                                        |
+| NoteKey     | テキスト   |      | note から同期した記事の記事キー（例: `n4842fbd29a32`）。同期処理が使う                                         |
+| NoteHash    | テキスト   |      | note から同期した記事の内容のハッシュ。同期処理が使う                                                          |
 
 `Published` の記事で必須項目が欠けている場合や、Slug の形式・重複に問題がある場合は、ビルドが失敗する。
 
@@ -43,6 +45,37 @@ NOTION_DATA_SOURCE_ID=<データソースの ID>
 
 - 本番デプロイ（`deploy.yml`）は、未登録だと失敗する。記事 0 件のサイトが公開されるのを防ぐためである
 - 記事の更新は毎日 06:00 JST に自動で反映される。すぐ反映したいときは Actions → Deploy →「Run workflow」で手動実行する
+
+### note の記事を同期する
+
+note（`https://note.com/nekihcom`）の無料記事を、毎日 05:30 JST に Notion のデータベースへコピーする（`.github/workflows/note-sync.yml`）。06:00 のデプロイで、そのままサイトに出る。処理は `scripts/sync-note.ts` にある。
+
+- 対象は RSS に載っている記事のうち、無料の記事だけ。古くて RSS に載らない記事は対象にならない
+- 新規の記事は Status=`Published`、Slug=記事キー、Category は未設定で作る
+- note 側で内容が変わった記事は、Title・Description・PublishedAt・本文を上書きする。Category・Slug・Status は上書きしないので、Notion で自由に変えてよい
+- note で記事を消したり有料にしたりしても、Notion のページは消さない
+- 本文中の画像は note の画像 URL を直接参照する
+
+#### 準備
+
+1. データベースにテキストのプロパティ `NoteKey` と `NoteHash` を追加する
+2. 書き込み用のインテグレーションを別に作る。権限は「コンテンツを読み取る」「コンテンツを更新」「コンテンツを挿入」。ビルド用の `NOTION_TOKEN` は読み取り専用のまま残す
+3. データベースの「…」→「接続」から、書き込み用のインテグレーションを追加する
+4. GitHub Secrets に、書き込み用インテグレーションのトークンを `NOTION_SYNC_TOKEN` として登録する
+
+#### ローカルで実行する
+
+```sh
+# Notion に書き込まず、作成・更新の予定だけを出力する（NOTION_SYNC_TOKEN がなければ NOTION_TOKEN で読む）
+npm run sync:note -- --dry-run
+
+# 実際に書き込む。.env に NOTION_SYNC_TOKEN を書くか、コマンドの前に付けて渡す
+NOTION_SYNC_TOKEN=<トークン> npm run sync:note
+```
+
+テスト用のデータベースに書き込むときは、`NOTION_DATA_SOURCE_ID=<テスト用の ID>` もコマンドの前に付ける。コマンドの前に付けた値は `.env` より優先される。
+
+すぐ反映したいときは、Actions → Note Sync →「Run workflow」で手動実行してから、Deploy を手動実行する。
 
 ### カテゴリを追加・変更する
 

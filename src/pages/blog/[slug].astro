@@ -45,10 +45,14 @@ const { Content } = await render(post);
 					<time datetime={post.data.publishedAt.toISOString()}>
 						{formatDate(post.data.publishedAt)}
 					</time>
-					<CategoryBadge
-						href={categoryPath(category.id)}
-						label={category.label}
-					/>
+					{
+						category && (
+							<CategoryBadge
+								href={categoryPath(category.id)}
+								label={category.label}
+							/>
+						)
+					}
 				</div>
 				<h1 class="post__title">{post.data.title}</h1>
 			</header>
