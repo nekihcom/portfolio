@@ -278,11 +278,12 @@ async function main() {
 	} catch {
 		// CI では Secrets が process.env に直接入る
 	}
+	// Secrets に紛れ込んだ前後の改行・空白で Notion に弾かれないよう trim する
+	const env = (name: string) => process.env[name]?.trim();
 	// dry-run は書き込まないので、書き込み用トークンがなければビルド用の読み取りトークンで代用する
 	const token =
-		process.env.NOTION_SYNC_TOKEN ||
-		(dryRun ? process.env.NOTION_TOKEN : undefined);
-	const dataSourceId = process.env.NOTION_DATA_SOURCE_ID;
+		env('NOTION_SYNC_TOKEN') || (dryRun ? env('NOTION_TOKEN') : undefined);
+	const dataSourceId = env('NOTION_DATA_SOURCE_ID');
 	if (!token || !dataSourceId) {
 		throw new Error('NOTION_SYNC_TOKEN / NOTION_DATA_SOURCE_ID が未設定');
 	}
