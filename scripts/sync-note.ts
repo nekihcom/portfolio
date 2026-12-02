@@ -187,11 +187,11 @@ function textOf(page: PageObjectResponse, name: string): string {
 	return '';
 }
 
-// note 由来で上書きしてよいプロパティだけを返す。Category・Slug・Status は持ち主が Notion で変えうるので含めない
+// note 由来で上書きしてよいプロパティだけを返す。Category・Slug・Status は持ち主が Notion で変えうるので含めない。
+// Description も Notion で手で直すので含めず、新規作成のときだけ入れる
 function syncedProperties(article: NoteArticle) {
 	return {
 		[PROP.title]: { title: richText(article.title) },
-		[PROP.description]: { rich_text: richText(article.description) },
 		[PROP.publishedAt]: { date: { start: article.publishedAt } },
 		[PROP.noteHash]: { rich_text: richText(article.hash) },
 	};
@@ -236,6 +236,7 @@ async function createPage(
 		parent: { type: 'data_source_id', data_source_id: dataSourceId },
 		properties: {
 			...syncedProperties(article),
+			[PROP.description]: { rich_text: richText(article.description) },
 			[PROP.noteHash]: { rich_text: [] },
 			[PROP.slug]: { rich_text: richText(article.key) },
 			[PROP.status]: { status: { name: PUBLISHED } },
