@@ -52,7 +52,8 @@ note（`https://note.com/nekihcom`）の無料記事を、毎日 05:30 JST に N
 
 - 対象は RSS に載っている記事のうち、無料の記事だけ。古くて RSS に載らない記事は対象にならない
 - 新規の記事は Status=`Published`、Slug=記事キー、Category は未設定で作る
-- note 側で内容が変わった記事は、Title・Description・PublishedAt・本文を上書きする。Category・Slug・Status は上書きしないので、Notion で自由に変えてよい
+- note 側で内容が変わった記事は、Title・PublishedAt・本文を上書きする。Description・Category・Slug・Status は上書きしないので、Notion で自由に変えてよい
+- Description は新規作成のときだけ、RSS の description から入れる
 - note で記事を消したり有料にしたりしても、Notion のページは消さない
 - 本文中の画像は note の画像 URL を直接参照する
 
