@@ -1,13 +1,11 @@
 import type { Loader } from 'astro/loaders';
 import { type Client, isFullPage, iteratePaginatedAPI } from '@notionhq/client';
-import type {
-	PageObjectResponse,
-	RichTextItemResponse,
-} from '@notionhq/client/build/src/api-endpoints';
+import type { PageObjectResponse } from '@notionhq/client/build/src/api-endpoints';
 import { NotionToMarkdown } from 'notion-to-md';
 import { createNotionClient, readNotionEnv } from './client';
 import { escapeHtml, fetchLinkPreview, richTextToHtml } from './html';
 import { createImageSaver } from './images';
+import { withLineBreaks } from './line-breaks';
 
 // Notion DB のプロパティ名。DB 側で名前を変えた場合はここだけを直す
 const PROP = {
@@ -34,17 +32,6 @@ const CODE_LANG: Record<string, string> = {
 	'vb.net': 'vb',
 	'java/c/c++/c#': 'java',
 };
-
-// ブロック内で改行できる、テキストを本文に持つブロック。引用（quote）は notion-to-md が改行を処理する
-const LINE_BREAK_BLOCKS = [
-	'paragraph',
-	'bulleted_list_item',
-	'numbered_list_item',
-	'to_do',
-	'toggle',
-] as const;
-
-type TextBlock = { rich_text: RichTextItemResponse[] };
 
 type Property = PageObjectResponse['properties'][string];
 
@@ -98,7 +85,9 @@ function readPost(page: PageObjectResponse) {
 }
 
 function createMarkdownConverter(notion: Client, publicDir: URL) {
-	const n2m = new NotionToMarkdown({ notionClient: notion });
+	const n2m = new NotionToMarkdown({
+		notionClient: withLineBreaks(notion),
+	});
 	const saveImage = createImageSaver(publicDir);
 
 	n2m.setCustomTransformer('image', async (block) => {
@@ -123,21 +112,6 @@ function createMarkdownConverter(notion: Client, publicDir: URL) {
 		const body = code.rich_text.map((t) => t.plain_text).join('');
 		return `\`\`\`${lang}\n${body}\n\`\`\``;
 	});
-
-	// Markdown では単独の改行が空白扱いになるため、Notion のブロック内改行を行末スペース 2 つの改行にする。
-	// 変換後は false を返し、書式や見出しの処理は notion-to-md の既定処理に任せる
-	for (const type of LINE_BREAK_BLOCKS) {
-		n2m.setCustomTransformer(type, async (block) => {
-			if (!(type in block)) return false;
-			const { rich_text } = (
-				block as unknown as Record<typeof type, TextBlock>
-			)[type];
-			for (const text of rich_text) {
-				text.plain_text = text.plain_text.replace(/ *\n/g, '  \n');
-			}
-			return false;
-		});
-	}
 
 	// notion-to-md は「bookmark」という文字のテキストリンクにするため、Notion と同じリンクカードを組み立てる
 	n2m.setCustomTransformer('bookmark', async (block) => {
