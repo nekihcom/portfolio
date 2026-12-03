@@ -15,7 +15,8 @@
 		"lint": "eslint .",
 		"format": "prettier --write .",
 		"format:check": "prettier --check .",
-		"sync:note": "node scripts/sync-note.ts"
+		"sync:note": "node scripts/sync-note.ts",
+		"test": "node --test"
 	},
 	"dependencies": {
 		"@astrojs/markdown-satteri": "^0.4.10",
