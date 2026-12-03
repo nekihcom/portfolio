@@ -2,6 +2,7 @@
 // 使い方: npm run sync:note [-- --dry-run]
 // 必要な環境変数: NOTION_SYNC_TOKEN（書き込み用インテグレーション）、NOTION_DATA_SOURCE_ID
 import { createHash } from 'node:crypto';
+import { appendFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { Client, isFullPage, iteratePaginatedAPI } from '@notionhq/client';
 import type {
@@ -321,6 +322,17 @@ async function main() {
 	console.log(
 		`${dryRun ? '(dry-run) ' : ''}作成 ${counts.created} / 更新 ${counts.updated} / 変更なし ${counts.unchanged} / 有料のため除外 ${counts.paid}`,
 	);
+
+	// GitHub Actions では後続のステップが変更の有無を見て Deploy を起動する
+	const outputPath = process.env.GITHUB_OUTPUT;
+	if (outputPath) {
+		// dry-run は Notion に書き込んでいないので、デプロイし直す必要はない
+		const changed = !dryRun && counts.created + counts.updated > 0;
+		appendFileSync(
+			outputPath,
+			`changed=${changed}\ncreated=${counts.created}\nupdated=${counts.updated}\n`,
+		);
+	}
 }
 
 // 変換処理を単体で試せるよう、直接実行されたときだけ同期する

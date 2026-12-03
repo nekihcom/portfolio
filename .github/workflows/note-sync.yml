@@ -1,7 +1,8 @@
 name: Note Sync
 
 on:
-  # 06:00 JST のデプロイより前に Notion へ反映しておく
+  # 06:00 JST のデプロイより前に Notion へ反映しておく。
+  # schedule は大きく遅れることがあるため、変更があったときは最後に Deploy を起動する
   schedule:
     - cron: '30 20 * * *' # 毎日 05:30 JST
   workflow_dispatch:
@@ -15,6 +16,8 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
+      # 変更があったときに Deploy を workflow_dispatch で起動するため
+      actions: write
     steps:
       - uses: actions/checkout@v4
 
@@ -25,8 +28,15 @@ jobs:
 
       - run: npm ci
 
-      - run: npm run sync:note
+      - id: sync
+        run: npm run sync:note
         env:
           # ビルド用の NOTION_TOKEN は読み取り専用のため、書き込み用のトークンを別に使う
           NOTION_SYNC_TOKEN: ${{ secrets.NOTION_SYNC_TOKEN }}
           NOTION_DATA_SOURCE_ID: ${{ secrets.NOTION_DATA_SOURCE_ID }}
+
+      # GITHUB_TOKEN のイベントは原則ほかのワークフローを起動しないが、workflow_dispatch は例外
+      - if: steps.sync.outputs.changed == 'true'
+        run: gh workflow run deploy.yml --ref main
+        env:
+          GH_TOKEN: ${{ github.token }}
