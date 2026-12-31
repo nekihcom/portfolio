@@ -31,6 +31,24 @@ export async function getPosts(): Promise<Post[]> {
 	);
 }
 
+// 記事を非公開にしただけで毎日のデプロイが止まらないよう、見つからない記事は警告を出して飛ばす
+export async function getFeaturedPosts(): Promise<Post[]> {
+	const [posts, featured] = await Promise.all([
+		getPosts(),
+		getCollection('featuredPosts'),
+	]);
+	return featured
+		.sort((a, b) => a.data.order - b.data.order)
+		.flatMap(({ id }) => {
+			const post = posts.find((p) => p.id === id);
+			if (!post) {
+				console.warn(`featured-posts.yaml の記事が見つからない: ${id}`);
+				return [];
+			}
+			return [post];
+		});
+}
+
 export function findCategory(
 	categories: Category[],
 	id: string | undefined,

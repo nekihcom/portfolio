@@ -2,34 +2,27 @@
 import { getEntry } from 'astro:content';
 
 import Avatar from '../atoms/Avatar.astro';
-import HeroMetaItem from '../molecules/HeroMetaItem.astro';
 import profileImage from '../../assets/images/profile.png';
 import Button from '../atoms/Button.astro';
-import Icon from '../atoms/Icon.astro';
 
 const profileEntry = await getEntry('profile', 'default');
 const profile = profileEntry!.data;
 ---
 
-<section id="home" class="hero">
-	<div class="hero__inner">
-		<div class="hero__container">
-			<Avatar src={profileImage} alt={profile.name} />
-			<div class="hero__info">
-				<h1 class="hero__name">{profile.name}</h1>
-				<p class="hero__role">{profile.role}</p>
-				<ul class="hero__meta">
-					<HeroMetaItem icon="location" text={profile.location} />
-					<HeroMetaItem icon="calendar" text={profile.birthday} />
-				</ul>
-			</div>
+<section class="section section--first hero">
+	<div class="hero__profile">
+		<Avatar src={profileImage} alt="" />
+		<div>
+			<p class="hero__name">{profile.name}</p>
+			<p class="hero__role">{profile.role}</p>
 		</div>
-		<p class="hero__summary">{profile.summary}</p>
-		<div class="hero__cta">
-			<Button href="#contact" variant="solid">
-				<span>{'Contact Me'}</span>
-				<Icon name="arrow-down" />
-			</Button>
-		</div>
+	</div>
+	<h1 class="page-title hero__headline">
+		{profile.headline.map((phrase) => <span class="phrase">{phrase}</span>)}
+	</h1>
+	<p class="hero__summary">{profile.summary}</p>
+	<div class="hero__cta">
+		<Button href="#works" variant="main">実績を見る</Button>
+		<Button href="#contact" variant="sub">連絡する</Button>
 	</div>
 </section>

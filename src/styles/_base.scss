@@ -1,4 +1,5 @@
 @use 'variables' as *;
+@use 'mixins' as *;
 
 *,
 *::before,
@@ -65,58 +66,111 @@ p {
 }
 
 .button {
-	display: flex;
+	@include focus-ring;
+	display: inline-flex;
 	align-items: center;
-	gap: 8px;
-	border-radius: 999px;
+	justify-content: center;
+	min-height: 52px;
+	padding: 0 28px;
+	border: 1px solid $color-primary;
+	border-radius: 10px;
+	font-weight: 700;
 	transition:
-		transform $transition-base,
 		background-color $transition-base,
-		border-color $transition-base;
+		color $transition-base;
 
-	.icon {
-		width: 16px;
-		height: 16px;
+	&:focus-visible {
+		border-radius: 10px;
 	}
+
+	&--main {
+		background-color: $color-primary;
+		color: $color-surface;
+
+		&:hover {
+			background-color: $color-primary-dark;
+		}
+	}
+
+	&--sub {
+		background-color: $color-surface;
+		color: $color-primary;
+
+		&:hover {
+			background-color: $color-primary-tint;
+			color: $color-primary-dark;
+		}
+	}
+}
+
+.text-link {
+	@include focus-ring;
+	display: inline-flex;
+	align-items: center;
+	min-height: 44px;
+	font-weight: 700;
+	color: $color-primary;
+	text-decoration: underline;
+	text-underline-offset: 4px;
 
 	&:hover {
-		transform: translateY(-2px);
+		color: $color-primary-dark;
+	}
+}
+
+.page {
+	@include page-text;
+}
+
+// 文節の途中で改行させない
+.phrase {
+	display: inline-block;
+}
+
+.page-title {
+	font-size: 32px;
+	font-weight: 700;
+	line-height: 1.55;
+
+	@include sp {
+		font-size: 28px;
+	}
+}
+
+.section-heading {
+	font-size: 26px;
+	font-weight: 700;
+	line-height: 1.4;
+	color: $color-primary;
+
+	@include sp {
+		font-size: 24px;
+	}
+}
+
+.section {
+	max-width: $content-width + $gutter * 2;
+	margin: 0 auto;
+	padding: 96px $gutter 0;
+
+	&--first {
+		padding-top: 72px;
 	}
 
-	&--pill {
-		padding: 12px 18px;
-		border: 1px solid $color-border;
-		background-color: $color-surface;
-		font-size: 14px;
-		color: $color-text;
-
-		&:hover {
-			border-color: $color-accent;
-		}
+	&--wide {
+		max-width: $cards-width + $gutter * 2;
 	}
 
-	&--solid {
-		margin-top: 24px;
-		justify-content: center;
-		gap: 10px;
-		width: 100%;
-		padding: 15px 26px;
-		background-color: $color-accent;
-		color: $color-surface;
-		font-size: 15px;
-		font-weight: 600;
-
-		&:hover {
-			background-color: $color-accent-dark;
-		}
+	@include sp {
+		padding-top: 64px;
 	}
 }
 
 .wrap {
 	margin: 0 auto;
-	padding: 64px 0 32px;
+	padding: 64px 0 0;
 	width: calc(100% - 48px);
-	max-width: $container-width;
+	max-width: $article-width;
 	display: grid;
 	gap: 96px;
 }

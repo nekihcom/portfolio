@@ -1,29 +1,16 @@
 ---
 import { getCollection } from 'astro:content';
-import SectionLabel from '../atoms/SectionLabel.astro';
 import TimelineItem from '../molecules/TimelineItem.astro';
-import Icon from '../atoms/Icon.astro';
 
 const career = (await getCollection('career')).sort(
 	(a, b) => b.data.order - a.data.order,
 );
 ---
 
-<section id="about" class="career">
-	<div class="career__inner">
-		<div class="career__intro">
-			<SectionLabel text="CAREER" />
-		</div>
-		<ol class="timeline">
-			{
-				career.map((entry, index) => (
-					<TimelineItem entry={entry.data} index={index} />
-				))
-			}
-		</ol>
-		<a href="/career" class="career__more reveal" aria-label="経歴を詳しく見る">
-			<span>経歴を詳しく見る</span>
-			<Icon name="arrow-right" />
-		</a>
-	</div>
+<section id="career" class="section career" aria-labelledby="career-heading">
+	<h2 id="career-heading" class="section-heading">経歴</h2>
+	<ol class="timeline">
+		{career.map((entry) => <TimelineItem entry={entry.data} />)}
+	</ol>
+	<a href="/career" class="text-link">経歴を詳しく見る</a>
 </section>

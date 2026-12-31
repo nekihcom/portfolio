@@ -1,9 +1,7 @@
 @use 'variables' as *;
 @use 'mixins' as *;
 
-// トップの 1 カラム幅（$container-width）では記事本文やコードが窮屈なため、ブログ系ページだけ広げる
 .wrap--wide {
-	max-width: $article-width;
 	// grid の列は既定で中身の最小幅まで広がるため、折り返さない長いコード行があると画面外にはみ出す
 	grid-template-columns: minmax(0, 1fr);
 }
@@ -14,9 +12,36 @@
 }
 
 .blog {
-	&__more {
-		@include arrow-link;
-		margin-top: 28px;
+	&__empty {
+		margin: 16px 0 12px;
+	}
+
+	&__list {
+		margin: 16px 0 12px;
+	}
+
+	&__item {
+		padding: 20px 0;
+		border-bottom: 1px solid $color-border;
+	}
+
+	&__category {
+		font-size: 14px;
+		color: $color-note;
+	}
+
+	&__link {
+		@include focus-ring;
+		display: inline-block;
+		padding: 8px 0;
+		font-weight: 700;
+		color: $color-primary;
+		text-decoration: underline;
+		text-underline-offset: 4px;
+
+		&:hover {
+			color: $color-primary-dark;
+		}
 	}
 }
 

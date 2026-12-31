@@ -13,6 +13,7 @@ const icon = icons[name];
 	icon.mode === 'stroke' ? (
 		<svg
 			class="icon"
+			aria-hidden="true"
 			viewBox="0 0 24 24"
 			fill="none"
 			stroke="currentColor"
@@ -22,6 +23,7 @@ const icon = icons[name];
 	) : (
 		<svg
 			class="icon"
+			aria-hidden="true"
 			viewBox="0 0 24 24"
 			fill="currentColor"
 			set:html={icon.markup}

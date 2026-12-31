@@ -1,35 +1,46 @@
 ---
 import { render, type CollectionEntry } from 'astro:content';
 import Icon from '../atoms/Icon.astro';
-import SkillTag from '../atoms/SkillTag.astro';
+import PhraseText from '../atoms/PhraseText.astro';
+import TagList from './TagList.astro';
 
 interface Props {
 	project: CollectionEntry<'projects'>;
+	/** ページを開いた時点で開いておくか */
+	open?: boolean;
 }
 
-const { project } = Astro.props;
-const { title, summary, period, stack } = project.data;
+const { project, open = false } = Astro.props;
+const { title, summary, period, role, scale, stack } = project.data;
+const facts = [period, role, scale].filter((fact) => fact !== undefined);
 const { Content } = await render(project);
 ---
 
-<details class="project">
+<details class="project" open={open}>
 	<summary class="project__summary">
-		<span class="project__title">{title}</span>
-		<span class="project__lead">{summary}</span>
+		<div class="project__head">
+			<h3 class="project__title">{title}</h3>
+			<p class="project__lead"><PhraseText text={summary} /></p>
+			{
+				facts.length > 0 && (
+					<p class="project__facts">
+						{facts.map((fact) => (
+							<span>{fact}</span>
+						))}
+					</p>
+				)
+			}
+		</div>
 		<span class="project__chevron"><Icon name="chevron-down" /></span>
 	</summary>
 	<div class="project__content">
-		{period && <p class="project__period">{period}</p>}
-		<div class="project__body">
-			<Content />
-		</div>
+		<Content />
 		{
 			stack && stack.length > 0 && (
-				<ul class="project__stack">
-					{stack.map((item) => (
-						<SkillTag label={item} />
-					))}
-				</ul>
+				<>
+					<h4>使用技術</h4>
+					<TagList items={stack} />
+				</>
 			)
 		}
 	</div>

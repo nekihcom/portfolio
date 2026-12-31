@@ -12,6 +12,12 @@ $color-accent: #8a9a6e;
 $color-accent-dark: #71805a;
 $color-accent-light: #dfe6d3;
 
+// トップ・経歴詳細と、全ページ共通のヘッダー・連絡先・フッターで使う色
+$color-primary: #5f6d49;
+$color-primary-dark: #4d593a;
+$color-primary-tint: #eef1e7;
+$color-note: #666d63;
+
 // Typography
 $font-base:
 	'M PLUS 1p',
@@ -24,7 +30,9 @@ $font-base:
 	sans-serif;
 
 // Layout
-$container-width: 350px;
+$gutter: 24px;
+$content-width: 720px;
+$cards-width: 960px;
 $article-width: 680px;
 
 // Transitions

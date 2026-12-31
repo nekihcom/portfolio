@@ -1,26 +1,31 @@
 ---
-import SectionLabel from '../atoms/SectionLabel.astro';
-import Icon from '../atoms/Icon.astro';
-import PostList from './PostList.astro';
-import { getCategories, getPosts } from '../../lib/blog';
+import { findCategory, getCategories, getFeaturedPosts } from '../../lib/blog';
 
-const LATEST_COUNT = 3;
-
-const [posts, categories] = await Promise.all([getPosts(), getCategories()]);
-const latest = posts.slice(0, LATEST_COUNT);
+const [posts, categories] = await Promise.all([
+	getFeaturedPosts(),
+	getCategories(),
+]);
 ---
 
-<section id="blog" class="blog">
-	<div class="blog__inner">
-		<SectionLabel text="BLOG" />
-		<PostList posts={latest} categories={categories} />
-		{
-			posts.length > 0 && (
-				<a href="/blog" class="blog__more reveal">
-					<span>すべての記事を見る</span>
-					<Icon name="arrow-right" />
-				</a>
-			)
-		}
-	</div>
+<section id="blog" class="section blog" aria-labelledby="blog-heading">
+	<h2 id="blog-heading" class="section-heading">おすすめ記事</h2>
+	{
+		posts.length === 0 ? (
+			<p class="blog__empty">記事はまだありません。</p>
+		) : (
+			<ul class="blog__list">
+				{posts.map((post) => (
+					<li class="blog__item">
+						<p class="blog__category">
+							{findCategory(categories, post.data.category)?.label}
+						</p>
+						<a href={`/blog/${post.id}`} class="blog__link">
+							{post.data.title}
+						</a>
+					</li>
+				))}
+			</ul>
+		)
+	}
+	<a href="/blog" class="text-link">すべての記事を見る</a>
 </section>

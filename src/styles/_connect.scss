@@ -2,10 +2,51 @@
 @use 'mixins' as *;
 
 .connect {
-	&__social {
-		margin-top: 24px;
+	@include page-text;
+	margin-top: 96px;
+	padding: 64px $gutter;
+	background-color: $color-primary-tint;
+
+	&__inner {
+		max-width: $content-width;
+		margin: 0 auto;
+	}
+
+	&__list {
 		display: grid;
-		grid-template-columns: repeat(2, 1fr);
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
 		gap: 12px;
+		margin-top: 24px;
+	}
+}
+
+.social-link {
+	@include focus-ring;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	min-height: 60px;
+	padding: 12px 20px;
+	border: 1px solid $color-border;
+	border-radius: 12px;
+	background-color: $color-surface;
+
+	&:hover {
+		border-color: $color-primary;
+	}
+
+	&:focus-visible {
+		border-radius: 12px;
+	}
+
+	&__label {
+		font-weight: 700;
+		color: $color-primary;
+	}
+
+	&__note {
+		font-size: 14px;
+		color: $color-note;
 	}
 }

@@ -3,15 +3,15 @@ import type { CollectionEntry } from 'astro:content';
 
 interface Props {
 	entry: CollectionEntry<'career'>['data'];
-	index: number;
 }
 
-const { entry, index } = Astro.props;
+const { entry } = Astro.props;
 ---
 
-<li class="timeline__item reveal" style={`transition-delay: ${index * 80}ms`}>
-	<span class="timeline__dot"></span>
+<li class="timeline__item">
 	<p class="timeline__period">{entry.period}</p>
-	<p class="timeline__org">{entry.org}</p>
-	<p class="timeline__role">{entry.role}</p>
+	<div>
+		<h3 class="timeline__org">{entry.org}</h3>
+		{entry.role && <p class="timeline__role">{entry.role}</p>}
+	</div>
 </li>

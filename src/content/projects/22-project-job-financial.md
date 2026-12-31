@@ -2,35 +2,36 @@
 career: job-financial
 order: 2
 title: 金融情報に特化したAIエージェントの構築
-summary: AgentCoreを活用したエージェントの構築
+summary: AgentCoreを活用した、金融情報を扱うAIエージェントの構築。
 period: '2026.04 – 現在'
+role: リーダー兼メンバー
+scale: 4名
 stack:
-  - Python / Strands
+  - Python
+  - Strands
   - AWS
   - AgentCore
   - ECS
-  - Cloud Watch
+  - CloudWatch
   - GitHub
   - Slack
 ---
 
-プロジェクト規模：4名<br>
-役割：リーダー兼メンバー
+#### 課題
 
-## 担当フェーズ
+<p class="project__todo">[課題を記入]</p>
+
+#### 自分の判断と行動
+
+<p class="project__todo">[自分の判断と行動を記入]</p>
+
+#### 結果
+
+- Claude Codeで作業を自動化
+- 本成果物を活用してMCPを開発
+
+<p class="project__todo">[改善前 → 改善後の数値を記入]</p>
+
+#### 担当フェーズ
 
 要件定義、設計、開発、テスト、リリース
-
-## 業務内容
-
-- 進捗、品質、課題、リソース管理
-- 見積作成
-- 顧客（Pdチーム）折衝
-- 成果物レビュー
-- システム構成図、フロー図、仕様書作成
-- テスト設計
-
-## 実績・取り組み
-
-- LLM(ClaudeCode)を使うことによる作業自動化
-- 本成果物を活用したMCP開発

@@ -1,0 +1,46 @@
+---
+import { getEntry } from 'astro:content';
+import Button from '../atoms/Button.astro';
+
+const profileEntry = await getEntry('profile', 'default');
+const profile = profileEntry!.data;
+
+const links = [
+	{ label: '実績', href: '/#works' },
+	{ label: '経歴', href: '/career' },
+	{ label: 'ブログ', href: '/blog' },
+	// 連絡先はどのページにもあるため、開いているページの中で移動する
+	{ label: '連絡先', href: '#contact' },
+];
+
+const path = Astro.url.pathname.replace(/\/$/, '');
+
+// 記事詳細など配下のページは「現在のページ」そのものではないため true にする
+const currentOf = (href: string): 'page' | 'true' | undefined => {
+	if (href.includes('#')) return undefined;
+	if (path === href) return 'page';
+	return path.startsWith(`${href}/`) ? 'true' : undefined;
+};
+---
+
+<div class="skip-link">
+	<Button href="#main" variant="main">本文へ移動</Button>
+</div>
+<header class="site-header">
+	<div class="site-header__inner">
+		<a href="/" class="site-header__name">{profile.name}</a>
+		<nav class="site-header__nav" aria-label="メインメニュー">
+			{
+				links.map(({ label, href }) => (
+					<a
+						href={href}
+						class="site-header__link"
+						aria-current={currentOf(href)}
+					>
+						{label}
+					</a>
+				))
+			}
+		</nav>
+	</div>
+</header>

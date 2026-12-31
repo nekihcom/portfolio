@@ -1,22 +1,18 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Hero from '../components/organisms/Hero.astro';
-import Skills from '../components/organisms/Skills.astro';
-import Career from '../components/organisms/Career.astro';
 import Work from '../components/organisms/Work.astro';
+import Career from '../components/organisms/Career.astro';
+import Skills from '../components/organisms/Skills.astro';
 import Blog from '../components/organisms/Blog.astro';
-import Connect from '../components/organisms/Connect.astro';
-import SiteFooter from '../components/organisms/SiteFooter.astro';
 ---
 
 <Layout>
-	<main class="wrap">
+	<main id="main" class="page">
 		<Hero />
+		<Work />
 		<Career />
 		<Skills />
-		<!-- <Work /> -->
 		<Blog />
-		<Connect />
 	</main>
-	<SiteFooter />
 </Layout>

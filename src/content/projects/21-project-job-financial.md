@@ -2,36 +2,38 @@
 career: job-financial
 order: 1
 title: FAQチャットボットの構築
-summary: LLMを活用したお問い合わせページ用ボットの構築
+summary: LLMを活用した、お問い合わせページ用チャットボットの構築。
 period: '2026.01 – 現在'
+role: テックマネージャー
+scale: 8名
 stack:
-  - Python / FastAPI
-  - Javascript / React
-  - GoogleCloud
+  - Python
+  - FastAPI
+  - JavaScript
+  - React
+  - Google Cloud
   - Vertex AI
   - Conversational Agents
   - GitHub
   - Slack
 ---
 
-プロジェクト規模：8名<br>
-役割：テックマネージャー
+#### 課題
 
-## 担当フェーズ
+<p class="project__todo">[課題を記入]</p>
+
+#### 自分の判断と行動
+
+<p class="project__todo">[自分の判断と行動を記入]</p>
+
+#### 結果
+
+- ハルシネーション検証を自動化
+- デプロイフローを半自動化
+- セキュリティインシデントへ迅速に対応
+
+<p class="project__todo">[改善前 → 改善後の数値を記入]</p>
+
+#### 担当フェーズ
 
 テスト、UAT、リリース、運用保守
-
-## 業務内容
-
-- 進捗、品質、課題、リソース管理
-- 見積作成
-- 顧客（Pdチーム）折衝
-- 成果物レビュー
-- テスト設計
-- リリース手順書作成
-
-## 実績・取り組み
-
-- LLMを使うことによるハルシネーション検証の自動化
-- デプロイフローの半自動化
-- セキュリティインシデントへの迅速な対応

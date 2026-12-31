@@ -5,7 +5,6 @@ import SectionLabel from '../../../components/atoms/SectionLabel.astro';
 import Icon from '../../../components/atoms/Icon.astro';
 import CategoryNav from '../../../components/molecules/CategoryNav.astro';
 import PostList from '../../../components/organisms/PostList.astro';
-import SiteFooter from '../../../components/organisms/SiteFooter.astro';
 import {
 	categoryPath,
 	getCategories,
@@ -42,7 +41,7 @@ const { category, categories, posts } = Astro.props;
 	path={categoryPath(category.id)}
 	ogType="website"
 >
-	<main class="wrap wrap--wide">
+	<main id="main" class="wrap wrap--wide">
 		<section class="blog-index">
 			<a href="/" class="back-link">
 				<Icon name="arrow-left" />
@@ -56,5 +55,4 @@ const { category, categories, posts } = Astro.props;
 			</div>
 		</section>
 	</main>
-	<SiteFooter />
 </Layout>

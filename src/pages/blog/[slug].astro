@@ -4,7 +4,6 @@ import { render } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
 import Icon from '../../components/atoms/Icon.astro';
 import CategoryBadge from '../../components/atoms/CategoryBadge.astro';
-import SiteFooter from '../../components/organisms/SiteFooter.astro';
 import {
 	categoryPath,
 	findCategory,
@@ -34,7 +33,7 @@ const { Content } = await render(post);
 	path={`/blog/${post.id}`}
 	ogType="article"
 >
-	<main class="wrap wrap--wide">
+	<main id="main" class="wrap wrap--wide">
 		<article class="post">
 			<a href="/blog" class="back-link">
 				<Icon name="arrow-left" />
@@ -67,5 +66,4 @@ const { Content } = await render(post);
 			</footer>
 		</article>
 	</main>
-	<SiteFooter />
 </Layout>

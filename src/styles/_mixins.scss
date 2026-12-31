@@ -6,6 +6,34 @@
 	}
 }
 
+@mixin sp {
+	@media (max-width: 640px) {
+		@content;
+	}
+}
+
+// トップ・経歴詳細と共通部分の本文。ブログ本文の組版に影響しないよう body には付けない
+@mixin page-text {
+	font-size: 16px;
+	line-height: 1.8;
+	word-break: auto-phrase;
+	overflow-wrap: anywhere;
+}
+
+@mixin focus-ring {
+	&:focus-visible {
+		outline: 3px solid $color-primary;
+		outline-offset: 3px;
+		border-radius: 6px;
+	}
+}
+
+@mixin card {
+	border: 1px solid $color-border;
+	border-radius: 14px;
+	background-color: $color-surface;
+}
+
 // 矢印アイコン付きの文字リンク。ホバーで矢印との間隔が開き、移動先があることを示す
 @mixin arrow-link {
 	display: inline-flex;

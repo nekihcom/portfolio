@@ -1,0 +1,15 @@
+---
+import SkillTag from '../atoms/SkillTag.astro';
+
+interface Props {
+	items: string[];
+	/** 見出しが近くにない場所で、何の一覧かを読み上げに伝える */
+	label?: string;
+}
+
+const { items, label } = Astro.props;
+---
+
+<ul class="tag-list" aria-label={label}>
+	{items.map((item) => <SkillTag label={item} />)}
+</ul>

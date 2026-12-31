@@ -1,33 +1,19 @@
 ---
 import { getCollection } from 'astro:content';
-import SectionLabel from '../atoms/SectionLabel.astro';
 import WorkCard from '../molecules/WorkCard.astro';
 
-let works: Awaited<ReturnType<typeof getCollection<'works'>>> = [];
-let loadError = false;
-
-try {
-	works = (await getCollection('works')).sort(
-		(a, b) => a.data.order - b.data.order,
-	);
-} catch {
-	loadError = true;
-}
+const works = (await getCollection('works')).sort(
+	(a, b) => a.data.order - b.data.order,
+);
 ---
 
-<section id="work" class="work">
-	<div class="work__inner">
-		<SectionLabel text="WORKS" />
-		{
-			loadError || works.length === 0 ? (
-				<p class="work__lead reveal">Cannot fetch Work informations.</p>
-			) : (
-				<div class="work__grid">
-					{works.map((entry, index) => (
-						<WorkCard work={entry.data} index={index} />
-					))}
-				</div>
-			)
-		}
+<section
+	id="works"
+	class="section section--wide work"
+	aria-labelledby="works-heading"
+>
+	<h2 id="works-heading" class="section-heading work__heading">実績</h2>
+	<div class="work__grid">
+		{works.map((entry) => <WorkCard work={entry.data} />)}
 	</div>
 </section>

@@ -2,19 +2,19 @@
   order: 1
   label: X
   href: 'https://x.com/nekihcom'
-  icon: x
+  note: '@nekihcom'
 - id: github
   order: 2
   label: GitHub
   href: 'https://github.com/nekihcom'
-  icon: github
+  note: nekihcom
 - id: linkedin
   order: 3
   label: LinkedIn
   href: 'https://www.linkedin.com/in/masaya-kemmochi-189915225/'
-  icon: linkedin
+  note: プロフィールを見る
 - id: email
   order: 5
   label: Email
   href: 'mailto:mchkn.dev@gmail.com'
-  icon: mail
+  note: メールを送る

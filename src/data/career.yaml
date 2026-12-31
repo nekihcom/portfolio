@@ -1,7 +1,6 @@
 - id: student
   order: 1
   period: '2015.04 – 2019.03'
-  role: 学部生
   org: 成蹊大学 理工学部
 - id: job-sier
   order: 2

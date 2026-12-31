@@ -1,6 +1,9 @@
 ---
 import { getEntry } from 'astro:content';
 import { buildSeoMeta, type SeoInput } from '../lib/seo';
+import SiteHeader from '../components/organisms/SiteHeader.astro';
+import Connect from '../components/organisms/Connect.astro';
+import SiteFooter from '../components/organisms/SiteFooter.astro';
 import '../styles/style.scss';
 
 interface Props extends SeoInput {}
@@ -45,7 +48,10 @@ const seo = buildSeoMeta(Astro.site, profileEntry!.data, Astro.props);
 		<script type="application/ld+json" set:html={seo.jsonLd} is:inline />
 	</head>
 	<body>
+		<SiteHeader />
 		<slot />
+		<Connect />
+		<SiteFooter />
 		<script>
 			import '../scripts/reveal';
 		</script>

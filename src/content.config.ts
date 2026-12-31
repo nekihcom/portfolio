@@ -1,17 +1,14 @@
 import { defineCollection, reference, z } from 'astro:content';
 import { file, glob } from 'astro/loaders';
-import { icons, type IconName } from './data/icons';
 import { notionLoader } from './lib/notion/loader';
-
-const iconNames = Object.keys(icons) as [IconName, ...IconName[]];
 
 const profile = defineCollection({
 	loader: file('src/data/profile.yaml'),
 	schema: z.object({
 		name: z.string(),
 		role: z.string(),
-		location: z.string(),
-		birthday: z.string(),
+		// 文節ごとに分けた見出し。文節の途中で改行させないために配列で持つ
+		headline: z.array(z.string()).min(1),
 		summary: z.string().max(150),
 		seo: z.object({
 			description: z.string(),
@@ -25,7 +22,7 @@ const career = defineCollection({
 	schema: z.object({
 		order: z.number(),
 		period: z.string(),
-		role: z.string(),
+		role: z.string().optional(),
 		org: z.string(),
 	}),
 });
@@ -39,6 +36,8 @@ const projects = defineCollection({
 		title: z.string(),
 		summary: z.string(),
 		period: z.string().optional(),
+		role: z.string().optional(),
+		scale: z.string().optional(),
 		stack: z.array(z.string()).optional(),
 	}),
 });
@@ -54,14 +53,17 @@ const skills = defineCollection({
 
 const works = defineCollection({
 	loader: file('src/data/works.yaml'),
-	schema: ({ image }) =>
-		z.object({
-			order: z.number(),
-			title: z.string(),
-			description: z.string(),
-			image: image(),
-			alt: z.string(),
+	schema: z.object({
+		order: z.number(),
+		title: z.string(),
+		description: z.string(),
+		meta: z.string(),
+		stack: z.array(z.string()),
+		link: z.object({
+			label: z.string(),
+			href: z.string(),
 		}),
+	}),
 });
 
 const socialLinks = defineCollection({
@@ -71,7 +73,7 @@ const socialLinks = defineCollection({
 		order: z.number(),
 		label: z.string(),
 		href: z.string(),
-		icon: z.enum(iconNames),
+		note: z.string(),
 	}),
 });
 
@@ -95,6 +97,14 @@ const categories = defineCollection({
 	}),
 });
 
+// トップに載せる記事。id は Notion の Slug
+const featuredPosts = defineCollection({
+	loader: file('src/data/featured-posts.yaml'),
+	schema: z.object({
+		order: z.number(),
+	}),
+});
+
 export const collections = {
 	profile,
 	career,
@@ -104,4 +114,5 @@ export const collections = {
 	socialLinks,
 	blog,
 	categories,
+	featuredPosts,
 };

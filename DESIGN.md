@@ -49,8 +49,8 @@ repo/
 
 ### 3.1 レンダリングモデル
 
-- Astroのデフォルト（SSG）で全ページをビルド時に静的HTML化する。クライアントサイドJSはスクロール連動モーション（`scripts/reveal.ts`）と `/career` の開閉アニメーション（`scripts/accordion.ts`）のみで、hydrationディレクティブは使っていない。
-- 各ページは `Layout` の中に `organisms` を並べる構成。
+- Astroのデフォルト（SSG）で全ページをビルド時に静的HTML化する。クライアントサイドJSはブログ系ページのスクロール連動モーション（`scripts/reveal.ts`）のみで、hydrationディレクティブは使っていない。
+- 各ページは `Layout` の中に `organisms` を並べる構成。ヘッダー・連絡先・フッターは `Layout` が全ページに出す。`<main>` には、ヘッダーの「本文へ移動」の移動先として `id="main"` を付ける。
 
 | ルート                      | ファイル                               | 内容                                                                     |
 | --------------------------- | -------------------------------------- | ------------------------------------------------------------------------ |
@@ -61,49 +61,51 @@ repo/
 | `/blog/category/[category]` | `pages/blog/category/[category].astro` | カテゴリ別一覧。`categories.yaml` の定義ごとに生成する                   |
 
 ```
-index.astro
-└── Layout.astro (HTML shell, <head> SEOタグ)
-    └── main.wrap
-        ├── Hero        (id="home")
-        ├── Skills      (id="skills")
-        ├── Career      (id="about")   タイムライン + /career への導線
-        ├── Work        (id="work")    ※現在は非表示
-        ├── Blog        (id="blog")    最新3件 + 一覧への導線
-        └── Connect     (id="contact")
-    └── SiteFooter
+Layout.astro (HTML shell, <head> SEOタグ)
+├── SiteHeader      「本文へ移動」とメインメニュー
+├── main#main.page  index.astro の中身
+│   ├── Hero
+│   ├── Work        (id="works")   実績のカード
+│   ├── Career      (id="career")  タイムライン + /career への導線
+│   ├── Skills      (id="skills")
+│   └── Blog        (id="blog")    おすすめ記事 + 一覧への導線
+├── Connect         (id="contact")
+└── SiteFooter
 ```
 
-ブログ系ページと `/career` は本文やコードが `$container-width`（350px）では窮屈なため、`main.wrap.wrap--wide`（最大 `$article-width` = 680px）を使う。
+トップと `/career` は `main.page` の中に `.section`（最大720px。実績のカードだけ `.section--wide` で960px）を並べる。ブログ系ページは `main.wrap.wrap--wide`（最大 `$article-width` = 680px）を使う。
 
-`/career` のプロジェクトの開閉は HTML の `details` / `summary` で作る。ページを開いた時点ではすべて閉じている。開閉の高さのアニメーションは `scripts/accordion.ts` が Web Animations API で付ける（`/career` だけで読み込む）。`prefers-reduced-motion: reduce` の環境と JS が動かない環境では、`details` の標準の動きで一瞬で開閉する。
+`/career` は、プロジェクトのある経歴だけを出す。プロジェクトの開閉は HTML の `details` / `summary` と CSS だけで作り、JS は使わない。先頭の1件だけを最初から開いておく。
 
 ### 3.2 コンポーネント設計（Atomic Design）
 
 `atoms → molecules → organisms` の3階層で構成し、下位層は上位層の詳細を知らない一方向依存になっている。
 
-| 階層      | コンポーネント     | 役割                                                                                         |
-| --------- | ------------------ | -------------------------------------------------------------------------------------------- |
-| atoms     | `Avatar`           | `astro:assets` の `Image` によるプロフィール画像最適化表示                                   |
-| atoms     | `Button`           | `variant: 'pill' \| 'solid'` を `button--<variant>` のモディファイアで出し分けるリンクボタン |
-| atoms     | `Icon`             | `data/icons.ts` のSVGパス定義を `stroke`/`fill` モードで描画                                 |
-| atoms     | `SectionLabel`     | セクション見出しラベル                                                                       |
-| atoms     | `CategoryBadge`    | カテゴリ表示。リンク先と現在地表示（`current`）を受け取る                                    |
-| atoms     | `SkillTag`         | 技術名のタグ（`li`）。SKILLS セクションと `/career` の使用技術で共用する                     |
-| molecules | `HeroMetaItem`     | アイコン+テキストの1行（所在地・生年月日）                                                   |
-| molecules | `PostCard`         | 記事カード（公開日+カテゴリ+タイトル+概要）                                                  |
-| molecules | `CategoryNav`      | 「すべて」+全カテゴリの切替ナビ                                                              |
-| molecules | `WorkCard`         | 実績カード（画像+タイトル+説明）                                                             |
-| molecules | `SocialLink`       | `Button(variant="pill")` + `Icon` の合成                                                     |
-| molecules | `TimelineItem`     | 経歴タイムラインの1エントリ                                                                  |
-| molecules | `ProjectAccordion` | プロジェクト1件の開閉式カード（タイトル+1行の要約。開くと期間+Markdown本文+使用技術）        |
-| organisms | `Hero`             | プロフィール表示（プロフィール文を含む） + Contactボタン（Connectへのページ内リンク）        |
-| organisms | `Skills`           | 技術スタックを分類ごとの小見出し+タグで表示                                                  |
-| organisms | `Career`           | 経歴タイムライン一覧 + `/career` への導線                                                    |
-| organisms | `Work`             | 実績一覧（取得失敗時のフォールバック表示あり）                                               |
-| organisms | `Blog`             | トップ用の最新記事3件 + 一覧への導線                                                         |
-| organisms | `PostList`         | 記事カードのリスト。0件時は「記事はまだありません」を表示                                    |
-| organisms | `Connect`          | SNSリンク一覧                                                                                |
-| organisms | `SiteFooter`       | コピーライト表示                                                                             |
+| 階層      | コンポーネント     | 役割                                                                                       |
+| --------- | ------------------ | ------------------------------------------------------------------------------------------ |
+| atoms     | `Avatar`           | `astro:assets` の `Image` によるプロフィール画像最適化表示                                 |
+| atoms     | `Button`           | `variant: 'main' \| 'sub'` を `button--<variant>` のモディファイアで出し分けるリンクボタン |
+| atoms     | `Icon`             | `data/icons.ts` のSVGパス定義を `stroke`/`fill` モードで描画                               |
+| atoms     | `SectionLabel`     | ブログ系ページの見出しラベル                                                               |
+| atoms     | `CategoryBadge`    | カテゴリ表示。リンク先と現在地表示（`current`）を受け取る                                  |
+| atoms     | `SkillTag`         | 技術名のタグ（`li`）。`TagList` から使う                                                   |
+| atoms     | `PhraseText`       | 単語の途中で改行されやすい語を、改行されない形で出力する                                   |
+| molecules | `TagList`          | 技術名のタグの一覧。実績・スキル・`/career` の使用技術で共用する                           |
+| molecules | `PostCard`         | 記事カード（公開日+カテゴリ+タイトル+概要）                                                |
+| molecules | `CategoryNav`      | 「すべて」+全カテゴリの切替ナビ                                                            |
+| molecules | `WorkCard`         | 実績カード（題名+説明+役割と人数+使用技術+リンク）                                         |
+| molecules | `SocialLink`       | 連絡先の1行（名前+補足）                                                                   |
+| molecules | `TimelineItem`     | 経歴タイムラインの1エントリ                                                                |
+| molecules | `ProjectAccordion` | プロジェクト1件の開閉式カード（題名+要約+期間・役割・人数。開くとMarkdown本文+使用技術）   |
+| organisms | `SiteHeader`       | 全ページ共通のヘッダー。現在のページに `aria-current` を付ける                             |
+| organisms | `Hero`             | プロフィール（画像・名前・肩書き・見出し・紹介文）と、実績・連絡先へのボタン               |
+| organisms | `Skills`           | 技術スタックを「業務で使用」「個人開発などで使用」に分けて表示                             |
+| organisms | `Career`           | 経歴タイムライン一覧 + `/career` への導線                                                  |
+| organisms | `Work`             | 実績カードの一覧                                                                           |
+| organisms | `Blog`             | トップ用のおすすめ記事 + 一覧への導線                                                      |
+| organisms | `PostList`         | ブログ系ページの記事カードのリスト。0件時は「記事はまだありません」を表示                  |
+| organisms | `Connect`          | 全ページ共通の連絡先                                                                       |
+| organisms | `SiteFooter`       | 全ページ共通のコピーライト表示                                                             |
 
 Props型は各コンポーネントで `CollectionEntry<'xxx'>['data']` を参照しており、データ層のZodスキーマがそのままUI層の型として再利用されている（型定義の重複を避ける設計）。
 
@@ -111,20 +113,25 @@ Props型は各コンポーネントで `CollectionEntry<'xxx'>['data']` を参�
 
 `src/content.config.ts` でコレクションを定義し、Zodスキーマでバリデーションしている。`blog` と `projects` 以外は YAML ファイルを `astro/loaders` の `file()` ローダーで読み込む。`projects` は Markdown ファイルを `glob()` ローダーで読み込み、本文を型を決めずに自由に書けるようにしている。
 
-| コレクション  | ソース                                        | スキーマ概要                                                                                                          | 利用箇所                      |
-| ------------- | --------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- | ----------------------------- |
-| `profile`     | `data/profile.yaml`                           | name / role / location / birthday / summary（150文字以内） / seo                                                      | Hero, SiteFooter, Layout(SEO) |
-| `skills`      | `data/skills.yaml`                            | order / label / items（技術名の配列）                                                                                 | Skills                        |
-| `career`      | `data/career.yaml`                            | order / period / role / org                                                                                           | Career, `/career`             |
-| `projects`    | `content/projects/*.md`                       | career（`career` への reference） / order / title / summary / period・stack（省略可）+ Markdown 本文。id はファイル名 | `/career`                     |
-| `works`       | `data/works.yaml`（**未作成**）               | order / title / description / image / alt                                                                             | Work                          |
-| `socialLinks` | `data/social.yaml`                            | order / label / href / icon                                                                                           | Connect                       |
-| `blog`        | Notion データソース（`lib/notion/loader.ts`） | title / category / description / publishedAt / updatedAt。id は Slug                                                  | ブログ系ページ, Blog          |
-| `categories`  | `data/categories.yaml`                        | order / label。id は Notion の Category の選択肢名                                                                    | ブログ系ページ, Blog          |
+| コレクション    | ソース                                        | スキーマ概要                                                                                                                       | 利用箇所                                  |
+| --------------- | --------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------- |
+| `profile`       | `data/profile.yaml`                           | name / role / headline（文節ごとの配列） / summary（150文字以内） / seo                                                            | Hero, SiteHeader, SiteFooter, Layout(SEO) |
+| `skills`        | `data/skills.yaml`                            | order / label / items（技術名の配列）                                                                                              | Skills                                    |
+| `career`        | `data/career.yaml`                            | order / period / role（省略可） / org                                                                                              | Career, `/career`                         |
+| `projects`      | `content/projects/*.md`                       | career（`career` への reference） / order / title / summary / period・role・scale・stack（省略可）+ Markdown 本文。id はファイル名 | `/career`                                 |
+| `works`         | `data/works.yaml`                             | order / title / description / meta / stack / link（label・href）                                                                   | Work                                      |
+| `socialLinks`   | `data/social.yaml`                            | order / label / href / note（補足）                                                                                                | Connect                                   |
+| `blog`          | Notion データソース（`lib/notion/loader.ts`） | title / category / description / publishedAt / updatedAt。id は Slug                                                               | ブログ系ページ, Blog                      |
+| `categories`    | `data/categories.yaml`                        | order / label。id は Notion の Category の選択肢名                                                                                 | ブログ系ページ, Blog                      |
+| `featuredPosts` | `data/featured-posts.yaml`                    | order。id は Notion の Slug                                                                                                        | Blog                                      |
 
 `projects` の `career` は `reference('career')` だが、Astro は存在しない id をログに出すだけでビルドを止めない。そのため `pages/career/index.astro` で `career.yaml` にない経歴を参照するプロジェクトを検出し、ビルドを失敗させる。
 
-`icons` オブジェクト（`data/icons.ts`）のキー集合がそのまま `socialLinks.icon` のZod enumに使われており、アイコン追加時の一元管理点になっている。
+プロジェクトの本文は `####` の見出しで「課題 / 自分の判断と行動 / 結果 / 担当フェーズ」に分ける。未記入の箇所は `<p class="project__todo">[〇〇を記入]</p>` と書くと点線枠で表示される。
+
+おすすめ記事は `lib/blog.ts` の `getFeaturedPosts()` で取得し、題名とカテゴリは Notion の値を表示する。Notion 側で非公開にした記事は、ビルドを止めずに警告を出して飛ばす。
+
+アイコンは `data/icons.ts` の `icons` オブジェクトで一元管理する。
 
 #### 3.3.1 Notion ローダー
 
@@ -172,10 +179,11 @@ HTML の組み立てとリンク先の情報取得は `lib/notion/html.ts` に�
 
 - SCSSを厳密BEM（`Block__Element--Modifier`。要素は`__`、モディファイアは`--`で連結）の命名（`.hero__inner` 等）でコンポーネント単位のpartialに分割し、`style.scss` で `@use` している。
 - `_variables.scss` に配色・フォント・コンテナ幅・トランジションのデザイントークンを集約。
-- `_mixins.scss` に共通化されたmixinを定義。矢印アイコン付きの文字リンク（`arrow-link`）はブログと Career の導線で共用する。
+- `_mixins.scss` に共通化されたmixinを定義。`page-text`（本文の組版）・`focus-ring`・`card` は、トップ・`/career` と共通部分で使う。矢印アイコン付きの文字リンク（`arrow-link`）はブログ系ページで使う。
+- `$color-primary` 系の色はトップ・`/career` と共通部分で、`$color-accent` 系の色は主にブログ系ページで使う。スマホ用の切り替えは `sp`（640px以下）を使う。
 - コンポーネント側（`.astro`）にはstyleブロックを持たず、クラス名経由でグローバルSCSSと結合する設計（Astroのscoped styleは不使用）。
 - ブログは `_blog.scss`（一覧・カード・カテゴリ）と `_post.scss`（記事本文）に分ける。記事本文は Notion から生成した HTML でクラスを付けられないため、`.post__body` 配下だけは要素セレクタで組版する。ただしローダーが HTML を組み立てるリンクカード（`.bookmark`）と表のスクロール枠（`.table-scroll`）はクラスで指定する。
-- `/career` のプロジェクトの本文も Markdown から生成した HTML でクラスを付けられないため、`_career.scss` の `.project__body` 配下を要素セレクタ（`p`・`h3`・`h4`・`ul`・`ol`・`strong`・`a`）で組版する。SKILLS とタグは `_skills.scss` に置く。
+- `/career` のプロジェクトの本文も Markdown から生成した HTML でクラスを付けられないため、`_career.scss` の `.project__content` 配下を要素セレクタで組版する。SKILLS とタグは `_skills.scss` に置く。
 
 ### 3.6 デプロイ
 
@@ -193,4 +201,5 @@ HTML の組み立てとリンク先の情報取得は `lib/notion/html.ts` に�
 
 実装調査の過程で確認した、設計上の注意点。リファクタリング対象ではなくドキュメント化のみだが、今後の変更時に踏まえるべき事項として記載する。
 
-1. **`works` コレクションのデータ未整備**: `content.config.ts` にスキーマは定義済みだが `src/data/works.yaml` が存在しない。`Work.astro` は `try/catch` でロード失敗を吸収し `"Cannot fetch Work informations."` を表示するフォールバック実装がある。（`blog` は Notion ローダーで実装済み）
+1. **`/career` の未記入箇所**: 各プロジェクトの「課題」「自分の判断と行動」「結果」に `[〇〇を記入]` の仮置きが残っている。`main` への push で自動公開されるため、記入が終わるまでマージしない。
+2. **使われていないファイル**: `components/molecules/HeroMetaItem.astro` と `scripts/accordion.ts` は、どこからも読み込まれていない。
