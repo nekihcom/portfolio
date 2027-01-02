@@ -111,7 +111,7 @@ Layout.astro (HTML shell, <head> SEOタグ、「本文へ移動」)
 | organisms | `Work`             | 主な実績の一覧                                                                             |
 | organisms | `Blog`             | トップ用のおすすめ記事 + 一覧への導線                                                      |
 | organisms | `PostList`         | ブログ系ページの記事カードのリスト。0件時は「記事はまだありません」を表示                  |
-| organisms | `Connect`          | 全ページ共通の連絡先（稼働時間・「相談する」・SNS）                                        |
+| organisms | `Connect`          | 全ページ共通の連絡先（稼働時間・相談ボタン・SNS）                                          |
 | organisms | `SiteFooter`       | 全ページ共通のコピーライト表示                                                             |
 
 Props型は各コンポーネントで `CollectionEntry<'xxx'>['data']` を参照しており、データ層のZodスキーマがそのままUI層の型として再利用されている（型定義の重複を避ける設計）。
@@ -120,18 +120,18 @@ Props型は各コンポーネントで `CollectionEntry<'xxx'>['data']` を参�
 
 `src/content.config.ts` でコレクションを定義し、Zodスキーマでバリデーションしている。`blog` と `projects` 以外は YAML ファイルを `astro/loaders` の `file()` ローダーで読み込む。`projects` は Markdown ファイルを `glob()` ローダーで読み込み、本文を型を決めずに自由に書けるようにしている。
 
-| コレクション    | ソース                                        | スキーマ概要                                                                                                                       | 利用箇所                                                    |
-| --------------- | --------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------- |
-| `profile`       | `data/profile.yaml`                           | name / role / position / since / bio / contact（availability・email） / seo                                                        | Hero, Profile, Connect, SiteHeader, SiteFooter, Layout(SEO) |
-| `services`      | `data/services.yaml`                          | order / title / description                                                                                                        | Services                                                    |
-| `skills`        | `data/skills.yaml`                            | order / items（技術名の配列。1件が1行）                                                                                            | Skills                                                      |
-| `career`        | `data/career.yaml`                            | order / period / role（省略可） / org                                                                                              | Career, `/career`                                           |
-| `projects`      | `content/projects/*.md`                       | career（`career` への reference） / order / title / summary / period・role・scale・stack（省略可）+ Markdown 本文。id はファイル名 | `/career`                                                   |
-| `works`         | `data/works.yaml`                             | order / result（見出しにする成果） / name / role / stack                                                                           | Work                                                        |
-| `socialLinks`   | `data/social.yaml`                            | order / label / icon（`github`・`x`） / href                                                                                       | Connect                                                     |
-| `blog`          | Notion データソース（`lib/notion/loader.ts`） | title / category / description / publishedAt / updatedAt。id は Slug                                                               | ブログ系ページ, Blog                                        |
-| `categories`    | `data/categories.yaml`                        | order / label。id は Notion の Category の選択肢名                                                                                 | ブログ系ページ, Blog                                        |
-| `featuredPosts` | `data/featured-posts.yaml`                    | order。id は Notion の Slug                                                                                                        | Blog                                                        |
+| コレクション    | ソース                                        | スキーマ概要                                                                                                                         | 利用箇所                                                    |
+| --------------- | --------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------- |
+| `profile`       | `data/profile.yaml`                           | name / role / position / since / bio / contact（availability・note・buttonLabel・buttonNote・email。noteとbuttonNoteは省略可） / seo | Hero, Profile, Connect, SiteHeader, SiteFooter, Layout(SEO) |
+| `services`      | `data/services.yaml`                          | order / title / description                                                                                                          | Services                                                    |
+| `skills`        | `data/skills.yaml`                            | order / items（技術名の配列。1件が1行）                                                                                              | Skills                                                      |
+| `career`        | `data/career.yaml`                            | order / period / role（省略可） / org                                                                                                | Career, `/career`                                           |
+| `projects`      | `content/projects/*.md`                       | career（`career` への reference） / order / title / summary / period・role・scale・stack（省略可）+ Markdown 本文。id はファイル名   | `/career`                                                   |
+| `works`         | `data/works.yaml`                             | order / result（見出しにする成果） / name / role / stack / note（自由記述。省略可）                                                  | Work                                                        |
+| `socialLinks`   | `data/social.yaml`                            | order / label / icon（`github`・`x`） / href                                                                                         | Connect                                                     |
+| `blog`          | Notion データソース（`lib/notion/loader.ts`） | title / category / description / publishedAt / updatedAt。id は Slug                                                                 | ブログ系ページ, Blog                                        |
+| `categories`    | `data/categories.yaml`                        | order / label。id は Notion の Category の選択肢名                                                                                   | ブログ系ページ, Blog                                        |
+| `featuredPosts` | `data/featured-posts.yaml`                    | order。id は Notion の Slug                                                                                                          | Blog                                                        |
 
 `projects` の `career` は `reference('career')` だが、Astro は存在しない id をログに出すだけでビルドを止めない。そのため `pages/_career/index.astro` で `career.yaml` にない経歴を参照するプロジェクトを検出し、ビルドを失敗させる。
 
@@ -191,6 +191,7 @@ HTML の組み立てとリンク先の情報取得は `lib/notion/html.ts` に�
 - 幅の共通化には `container`（最大1120px）、1列への切り替えには `single-column`（52rem以下）を使う。
 - トップの表示の動きは `_motion.scss` にまとめる。`data-reveal` を付けた要素は、`top-motion.ts` が `<html>` に `has-motion` を付けたときだけ隠れる。スクリプトが動かない環境では、最初からすべて表示される。キービジュアルの動きはCSSだけで作る。「視差効果を減らす」設定では、移動と変形をせず濃さだけを変える。
 - ヘッダーは `position: sticky` で、トップでは高さを取らずキービジュアルの直後に重ねる。見えなくなるまでは透明にし、キーボードでフォーカスしたときだけ途中でも見せる。
+- `bio`・`note`・`buttonNote` には `.free-text` を付け、YAMLに書いた改行をそのまま表示する。
 - `$color-primary` 系の色はトップ・`/career` と共通部分で、`$color-accent` 系の色は主にブログ系ページで使う。`/career` とブログ系ページのスマホ用の切り替えは `sp`（640px以下）を使う。
 - コンポーネント側（`.astro`）にはstyleブロックを持たず、クラス名経由でグローバルSCSSと結合する設計（Astroのscoped styleは不使用）。
 - ブログは `_blog.scss`（一覧・カード・カテゴリ）と `_post.scss`（記事本文）に分ける。記事本文は Notion から生成した HTML でクラスを付けられないため、`.post__body` 配下だけは要素セレクタで組版する。ただしローダーが HTML を組み立てるリンクカード（`.bookmark`）と表のスクロール枠（`.table-scroll`）はクラスで指定する。

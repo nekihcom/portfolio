@@ -132,6 +132,11 @@ p {
 	}
 }
 
+// YAML に書いた改行を、そのまま画面に出す。タグの中の改行も表示されるため、文章は set:text で渡す
+.free-text {
+	white-space: pre-line;
+}
+
 // 文節の途中で改行させない
 .phrase {
 	display: inline-block;

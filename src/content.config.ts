@@ -12,6 +12,9 @@ const profile = defineCollection({
 		bio: z.string(),
 		contact: z.object({
 			availability: z.string(),
+			note: z.string().nullish(),
+			buttonLabel: z.string(),
+			buttonNote: z.string().nullish(),
 			email: z.string(),
 		}),
 		seo: z.object({
@@ -35,7 +38,8 @@ const career = defineCollection({
 	schema: z.object({
 		order: z.number(),
 		period: z.string(),
-		role: z.string().optional(),
+		// 項目名だけを残して空にすると null になるため、省略と同じ扱いにする
+		role: z.string().nullish(),
 		org: z.string(),
 	}),
 });
@@ -71,6 +75,7 @@ const works = defineCollection({
 		name: z.string(),
 		role: z.string(),
 		stack: z.array(z.string()),
+		note: z.string().nullish(),
 	}),
 });
 

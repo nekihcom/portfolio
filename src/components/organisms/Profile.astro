@@ -13,6 +13,6 @@ const profile = profileEntry!.data;
 		<h2 class="profile__name" data-reveal>{profile.name}</h2>
 		<p data-reveal>{profile.position}</p>
 		<p class="profile__since" data-reveal>{profile.since}</p>
-		<p class="profile__bio" data-reveal>{profile.bio}</p>
+		<p class="profile__bio free-text" data-reveal set:text={profile.bio} />
 	</div>
 </section>

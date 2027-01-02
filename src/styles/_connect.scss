@@ -2,6 +2,11 @@
 @use 'mixins' as *;
 
 .connect {
+	&__note {
+		max-width: 40em;
+		margin-top: 0.5rem;
+	}
+
 	&__action {
 		margin-top: 1.75rem;
 
@@ -10,6 +15,13 @@
 				width: 100%;
 			}
 		}
+	}
+
+	&__button-note {
+		max-width: 40em;
+		margin-top: 0.75rem;
+		font-size: 0.9375rem;
+		color: $color-note;
 	}
 
 	// アイコンの左右の余白の分だけ外に出し、左端を文章にそろえる

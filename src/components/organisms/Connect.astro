@@ -13,9 +13,25 @@ const socialLinks = (await getCollection('socialLinks')).sort(
 
 <TopicSection id="contact" heading="副業・業務委託" compact>
 	<p data-reveal>{contact.availability}</p>
+	{
+		contact.note && (
+			<p class="connect__note free-text" data-reveal set:text={contact.note} />
+		)
+	}
 	<p class="connect__action" data-reveal>
-		<Button href={`mailto:${contact.email}`} variant="main">相談する</Button>
+		<Button href={`mailto:${contact.email}`} variant="main"
+			>{contact.buttonLabel}</Button
+		>
 	</p>
+	{
+		contact.buttonNote && (
+			<p
+				class="connect__button-note free-text"
+				data-reveal
+				set:text={contact.buttonNote}
+			/>
+		)
+	}
 	<ul class="connect__social" data-reveal>
 		{
 			socialLinks.map((link) => (

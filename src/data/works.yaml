@@ -1,7 +1,7 @@
 # result は見出しにする成果、name は案件名
 - id: faq-chatbot
   order: 1
-  result: 月の運用費 最大80%削減
+  result: 運用にかかる月間費用を最大80%削減
   name: FAQチャットボットの内製化
   role: プロジェクトリーダー、8名
   stack:
@@ -11,6 +11,10 @@
     - Dialogflow CX
     - Vertex AI
     - Google Cloud
+  note: |-
+    他社製パッケージソフトを導入していたが、内製によって運用・委託費の削減に成功。
+    異常監視やLLMによる回答精度の評価を自動化することにより、
+    リプレイス後の運用コスト削減も実現。
 - id: global-sites
   order: 2
   result: 6か月で3サイト公開
@@ -21,3 +25,6 @@
     - PHP (Symfony)
     - JavaScript (jQuery)
     - AWS
+  note: |-
+    CMSと、CMS内で利用するテーマとデプロイ環境を統一することで短納期で複数サイトを公開することに成功。
+    クライアントと開発チームどちらの運用を統一することでスムーズな立ち上げを実現。

@@ -14,5 +14,10 @@ const { work } = Astro.props;
 		<p class="work__name" data-reveal>{work.name}</p>
 		<p data-reveal>{work.role}</p>
 		<p class="work__stack" data-reveal>{work.stack.join('、')}</p>
+		{
+			work.note && (
+				<p class="work__note free-text" data-reveal set:text={work.note} />
+			)
+		}
 	</div>
 </article>
