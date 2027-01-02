@@ -10,6 +10,11 @@ interface Props {
 const { src, alt } = Astro.props;
 ---
 
-<div class="hero__photo">
-	<Image src={src} alt={alt} />
-</div>
+<Image
+	class="avatar"
+	src={src}
+	alt={alt}
+	width={384}
+	height={384}
+	data-reveal
+/>

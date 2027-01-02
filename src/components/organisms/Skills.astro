@@ -1,22 +1,14 @@
 ---
 import { getCollection } from 'astro:content';
-import TagList from '../molecules/TagList.astro';
+import TopicSection from '../molecules/TopicSection.astro';
 
 const skills = (await getCollection('skills')).sort(
 	(a, b) => a.data.order - b.data.order,
 );
 ---
 
-<section id="skills" class="section skills" aria-labelledby="skills-heading">
-	<h2 id="skills-heading" class="section-heading">スキル</h2>
-	<div class="skills__card">
-		{
-			skills.map((group) => (
-				<div class="skills__group">
-					<h3 class="skills__label">{group.data.label}</h3>
-					<TagList items={group.data.items} />
-				</div>
-			))
-		}
-	</div>
-</section>
+<TopicSection id="skills" heading="技術スタック">
+	<ul class="skills">
+		{skills.map(({ data }) => <li data-reveal>{data.items.join('、')}</li>)}
+	</ul>
+</TopicSection>

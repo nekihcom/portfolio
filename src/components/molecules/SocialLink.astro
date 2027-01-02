@@ -1,5 +1,6 @@
 ---
 import type { CollectionEntry } from 'astro:content';
+import Icon from '../atoms/Icon.astro';
 import { isExternalLink } from '../../lib/link';
 
 interface Props {
@@ -13,9 +14,9 @@ const external = isExternalLink(link.href);
 <a
 	href={link.href}
 	class="social-link"
+	aria-label={link.label}
 	target={external ? '_blank' : undefined}
 	rel={external ? 'noopener noreferrer' : undefined}
 >
-	<span class="social-link__label">{link.label}</span>
-	<span class="social-link__note">{link.note}</span>
+	<Icon name={link.icon} />
 </a>

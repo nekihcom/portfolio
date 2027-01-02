@@ -1,17 +1,17 @@
 ---
 import { getCollection } from 'astro:content';
 import TimelineItem from '../molecules/TimelineItem.astro';
+import TopicSection from '../molecules/TopicSection.astro';
 
 const career = (await getCollection('career')).sort(
 	(a, b) => b.data.order - a.data.order,
 );
 ---
 
-<section id="career" class="section career" aria-labelledby="career-heading">
-	<h2 id="career-heading" class="section-heading">経歴</h2>
+<TopicSection id="career" heading="経歴">
 	<ol class="timeline">
 		{career.map((entry) => <TimelineItem entry={entry.data} />)}
 	</ol>
 	{/* 配下のページへの導線は一時的に外している。戻すときは次の行を有効にする */}
 	{/* <a href="/career" class="text-link">経歴を詳しく見る</a> */}
-</section>
+</TopicSection>

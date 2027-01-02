@@ -1,0 +1,24 @@
+@use 'variables' as *;
+
+.avatar {
+	width: 12rem;
+	height: auto;
+	border-radius: 50%;
+}
+
+.profile {
+	&__name {
+		font-size: 1.75rem;
+		font-weight: 700;
+		line-height: 1.45;
+	}
+
+	&__since {
+		color: $color-note;
+	}
+
+	&__bio {
+		max-width: 25em;
+		margin-top: 1rem;
+	}
+}

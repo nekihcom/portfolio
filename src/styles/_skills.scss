@@ -1,26 +1,8 @@
 @use 'variables' as *;
-@use 'mixins' as *;
 
 .skills {
-	&__card {
-		@include card;
-		display: grid;
-		gap: 28px;
-		margin-top: 24px;
-		padding: 28px 24px;
-	}
-
-	&__group + &__group {
-		padding-top: 24px;
-		border-top: 1px solid $color-border;
-	}
-
-	&__label {
-		margin-bottom: 12px;
-		font-size: 18px;
-		font-weight: 700;
-		line-height: 1.6;
-	}
+	display: grid;
+	gap: 0.5rem;
 }
 
 .tag-list {

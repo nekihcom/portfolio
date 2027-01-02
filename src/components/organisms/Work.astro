@@ -1,5 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
+import TopicSection from '../molecules/TopicSection.astro';
 import WorkCard from '../molecules/WorkCard.astro';
 
 const works = (await getCollection('works')).sort(
@@ -7,13 +8,8 @@ const works = (await getCollection('works')).sort(
 );
 ---
 
-<section
-	id="works"
-	class="section section--wide work"
-	aria-labelledby="works-heading"
->
-	<h2 id="works-heading" class="section-heading work__heading">実績</h2>
-	<div class="work__grid">
+<TopicSection id="works" heading="主な実績">
+	<div class="work">
 		{works.map((entry) => <WorkCard work={entry.data} />)}
 	</div>
-</section>
+</TopicSection>

@@ -1,0 +1,21 @@
+---
+interface Props {
+	id: string;
+	heading: string;
+	/** 上下の余白を狭くする */
+	compact?: boolean;
+}
+
+const { id, heading, compact = false } = Astro.props;
+---
+
+<section
+	id={id}
+	class:list={['topic', { 'topic--compact': compact }]}
+	aria-labelledby={`${id}-heading`}
+>
+	<h2 id={`${id}-heading`} class="topic__heading" data-reveal>{heading}</h2>
+	<div class="topic__body">
+		<slot />
+	</div>
+</section>

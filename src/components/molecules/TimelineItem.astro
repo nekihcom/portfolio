@@ -8,10 +8,10 @@ interface Props {
 const { entry } = Astro.props;
 ---
 
-<li class="timeline__item">
+<li class="timeline__item" data-reveal>
 	<p class="timeline__period">{entry.period}</p>
 	<div>
 		<h3 class="timeline__org">{entry.org}</h3>
-		{entry.role && <p class="timeline__role">{entry.role}</p>}
+		{entry.role && <p>{entry.role}</p>}
 	</div>
 </li>

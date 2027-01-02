@@ -1,26 +1,28 @@
 // Colors
-$color-bg: #fafaf7;
-$color-bg-alt: #f4f5f0;
+$color-bg: #f2f5f4;
+$color-bg-alt: #e6ecea;
 $color-surface: #ffffff;
-$color-border: #e6e7e0;
+$color-border: #c9d4d0;
+$color-key-visual: #bdc9aa;
 
-$color-text: #1f2320;
-$color-text-sub: #6b7268;
-$color-text-muted: #9a9f93;
+$color-text: #16302b;
+$color-text-sub: #566b66;
+$color-text-muted: #566b66;
 
-$color-accent: #8a9a6e;
-$color-accent-dark: #71805a;
-$color-accent-light: #dfe6d3;
+// ブログ系ページで使う色
+$color-accent: #0b6b50;
+$color-accent-dark: #0b6b50;
+$color-accent-light: #c9d4d0;
 
 // トップ・経歴詳細と、全ページ共通のヘッダー・連絡先・フッターで使う色
-$color-primary: #5f6d49;
-$color-primary-dark: #4d593a;
-$color-primary-tint: #eef1e7;
-$color-note: #666d63;
+$color-primary: #0b6b50;
+$color-primary-dark: #16302b;
+$color-primary-tint: #e1e9e6;
+$color-note: #566b66;
 
 // Typography
 $font-base:
-	'M PLUS 1p',
+	'Zen Kaku Gothic New',
 	-apple-system,
 	BlinkMacSystemFont,
 	'Hiragino Sans',
@@ -32,11 +34,13 @@ $font-base:
 // Layout
 $gutter: 24px;
 $content-width: 720px;
-$cards-width: 960px;
+$page-width: 1120px;
+$header-height: 3.75rem;
 $article-width: 680px;
 
 // Transitions
 $transition-base: 0.2s ease;
+$ease-out: cubic-bezier(0.2, 0, 0, 1);
 
 // Scroll reveal motion
 $reveal-duration: 0.6s;

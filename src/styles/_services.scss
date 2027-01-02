@@ -1,0 +1,9 @@
+.services {
+	display: grid;
+	gap: 2rem;
+
+	&__description {
+		max-width: 40em;
+		margin-top: 0.25rem;
+	}
+}

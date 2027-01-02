@@ -9,6 +9,8 @@
 
 html {
 	scroll-behavior: smooth;
+	// 固定したヘッダーの裏に移動先が隠れないようにする
+	scroll-padding-top: $header-height;
 }
 
 body {
@@ -73,14 +75,15 @@ p {
 	min-height: 52px;
 	padding: 0 28px;
 	border: 1px solid $color-primary;
-	border-radius: 10px;
+	border-radius: 6px;
 	font-weight: 700;
 	transition:
 		background-color $transition-base,
-		color $transition-base;
+		color $transition-base,
+		scale 150ms ease-out;
 
-	&:focus-visible {
-		border-radius: 10px;
+	&:active {
+		scale: 0.96;
 	}
 
 	&--main {
@@ -120,6 +123,13 @@ p {
 
 .page {
 	@include page-text;
+	// 「本文へ移動」では、本文の先頭を画面の上端に合わせる
+	scroll-margin-top: -$header-height;
+
+	// 連絡先の前に余白を取る。トップは各セクションが余白を持つため使わない
+	&--spaced {
+		padding-bottom: 96px;
+	}
 }
 
 // 文節の途中で改行させない
@@ -157,10 +167,6 @@ p {
 		padding-top: 72px;
 	}
 
-	&--wide {
-		max-width: $cards-width + $gutter * 2;
-	}
-
 	@include sp {
 		padding-top: 64px;
 	}
@@ -168,7 +174,7 @@ p {
 
 .wrap {
 	margin: 0 auto;
-	padding: 64px 0 0;
+	padding: 64px 0 96px;
 	width: calc(100% - 48px);
 	max-width: $article-width;
 	display: grid;

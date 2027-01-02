@@ -5,25 +5,41 @@
 .skip-link {
 	position: absolute;
 	top: -80px;
-	left: $gutter;
-	z-index: 2;
+	left: 1.25rem;
+	z-index: 4;
 
 	&:focus-within {
 		top: 8px;
 	}
 }
 
+$header: '.site-header';
+
 .site-header {
-	@include page-text;
-	border-bottom: 1px solid $color-border;
+	position: sticky;
+	top: 0;
+	z-index: 3;
+	background-color: $color-bg;
+
+	// キービジュアルの直後に、高さを取らずに置く。見えなくなるまでは隠す。
+	// キーボードで順に選べるよう、フォーカスが当たったときだけは途中でも見せる
+	&--overlay {
+		margin-bottom: -$header-height;
+		transition: opacity 300ms ease-out;
+
+		&.is-hidden:not(:has(:focus-visible)) {
+			opacity: 0;
+			pointer-events: none;
+		}
+	}
 
 	&__inner {
+		@include container;
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
-		max-width: $content-width + $gutter * 2;
-		margin: 0 auto;
-		padding: 10px $gutter;
+		gap: 1rem;
+		height: $header-height;
 	}
 
 	&__name {
@@ -31,17 +47,19 @@
 		display: inline-flex;
 		align-items: center;
 		min-height: 44px;
-		font-size: 18px;
+		font-size: 1.125rem;
 		font-weight: 700;
 	}
 
-	// リンクの左右の余白の分だけ外に出し、文字の右端を本文の右端にそろえる
 	&__nav {
 		display: flex;
-		margin-right: -10px;
+		align-items: center;
+		gap: 1.5rem;
+		margin-left: auto;
+		white-space: nowrap;
 
-		@include sp {
-			margin-right: -6px;
+		@media (max-width: 26rem) {
+			gap: 0.875rem;
 		}
 	}
 
@@ -49,23 +67,56 @@
 		@include focus-ring;
 		display: inline-flex;
 		align-items: center;
-		justify-content: center;
-		min-width: 44px;
 		min-height: 44px;
-		padding: 0 10px;
-		font-size: 15px;
-		white-space: nowrap;
+		background: linear-gradient(currentColor, currentColor) left
+			calc(50% + 0.85em) / 0 1px no-repeat;
+		transition: background-size 250ms $ease-out;
 
 		&:hover,
 		&[aria-current] {
 			color: $color-primary;
-			text-decoration: underline;
-			text-decoration-thickness: 2px;
-			text-underline-offset: 8px;
+			background-size: 100% 1px;
+		}
+	}
+
+	&__contact {
+		@include focus-ring;
+		display: inline-flex;
+		align-items: center;
+		min-height: 2.5rem;
+		padding: 0 1.25rem;
+		border-radius: 6px;
+		background-color: $color-primary;
+		color: $color-bg;
+		font-weight: 700;
+		transition: background-color $transition-base;
+
+		&:hover {
+			background-color: $color-primary-dark;
 		}
 
-		@include sp {
-			padding: 0 6px;
+		@media (max-width: 26rem) {
+			padding: 0 0.75rem;
+		}
+	}
+
+	// 左端の名前も並ぶページでは、狭い画面で1行に収まるよう文字と間隔を詰める
+	&:not(&--overlay) {
+		@media (max-width: 30rem) {
+			font-size: 0.78125rem;
+
+			#{$header}__inner,
+			#{$header}__nav {
+				gap: 0.5rem;
+			}
+
+			#{$header}__name {
+				font-size: 0.9375rem;
+			}
+
+			#{$header}__contact {
+				padding: 0 0.5rem;
+			}
 		}
 	}
 }

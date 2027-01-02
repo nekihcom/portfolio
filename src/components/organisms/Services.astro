@@ -1,0 +1,21 @@
+---
+import { getCollection } from 'astro:content';
+import TopicSection from '../molecules/TopicSection.astro';
+
+const services = (await getCollection('services')).sort(
+	(a, b) => a.data.order - b.data.order,
+);
+---
+
+<TopicSection id="services" heading="できること">
+	<ul class="services">
+		{
+			services.map(({ data }) => (
+				<li data-reveal>
+					<h3 class="topic__subheading">{data.title}</h3>
+					<p class="services__description">{data.description}</p>
+				</li>
+			))
+		}
+	</ul>
+</TopicSection>

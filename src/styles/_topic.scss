@@ -1,0 +1,59 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+// トップの各セクション。左に見出し、右に内容を置く
+.topic {
+	--topic-space: 14rem;
+
+	@include page-text;
+	@include container;
+	position: relative;
+	display: grid;
+	grid-template-columns: 15rem minmax(0, 1fr);
+	gap: 1.5rem 3rem;
+	padding-block: var(--topic-space);
+	// メニューから移動したとき、上の余白を飛ばして見出しを画面の上のほうに出す
+	scroll-margin-top: calc(8rem - $header-height - var(--topic-space));
+
+	&::before {
+		content: '';
+		position: absolute;
+		inset: 0 0 auto;
+		height: 1px;
+		background-color: $color-border;
+		transform-origin: left;
+	}
+
+	&--compact {
+		--topic-space: 3.5rem;
+	}
+
+	@include single-column {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	// 画像と文章をまとめて中央に置く
+	&--profile {
+		grid-template-columns: 12rem minmax(0, auto);
+		column-gap: 6rem;
+		justify-content: center;
+		align-items: center;
+
+		&::before {
+			display: none;
+		}
+
+		@include single-column {
+			grid-template-columns: minmax(0, 1fr);
+			justify-items: center;
+			text-align: center;
+		}
+	}
+
+	&__heading,
+	&__subheading {
+		font-size: 1.25rem;
+		font-weight: 700;
+		line-height: 1.45;
+	}
+}

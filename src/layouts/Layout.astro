@@ -1,12 +1,16 @@
 ---
 import { getEntry } from 'astro:content';
 import { buildSeoMeta, type SeoInput } from '../lib/seo';
+import Button from '../components/atoms/Button.astro';
 import SiteHeader from '../components/organisms/SiteHeader.astro';
 import Connect from '../components/organisms/Connect.astro';
 import SiteFooter from '../components/organisms/SiteFooter.astro';
 import '../styles/style.scss';
 
 interface Props extends SeoInput {}
+
+// キービジュアルを渡されたページ（トップ）では、通り過ぎるまでヘッダーを隠す
+const hasKeyVisual = Astro.slots.has('key-visual');
 
 const profileEntry = await getEntry('profile', 'default');
 const seo = buildSeoMeta(Astro.site, profileEntry!.data, Astro.props);
@@ -24,7 +28,7 @@ const seo = buildSeoMeta(Astro.site, profileEntry!.data, Astro.props);
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 		<link
 			rel="stylesheet"
-			href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;700&display=swap"
+			href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700&display=swap"
 		/>
 
 		<title>{seo.title}</title>
@@ -48,12 +52,17 @@ const seo = buildSeoMeta(Astro.site, profileEntry!.data, Astro.props);
 		<script type="application/ld+json" set:html={seo.jsonLd} is:inline />
 	</head>
 	<body>
-		<SiteHeader />
+		<div class="skip-link">
+			<Button href="#main" variant="main">本文へ移動</Button>
+		</div>
+		<slot name="key-visual" />
+		<SiteHeader overlay={hasKeyVisual} />
 		<slot />
 		<Connect />
 		<SiteFooter />
 		<script>
 			import '../scripts/reveal';
+			import '../scripts/top-motion';
 		</script>
 	</body>
 </html>

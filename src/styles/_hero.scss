@@ -1,57 +1,123 @@
 @use 'variables' as *;
 @use 'mixins' as *;
 
+// 画面全体を覆うキービジュアル。背景だけを全面に広げ、文字と画像は幅960pxまでの枠に収めて中央に置く
 .hero {
-	&__profile {
-		display: flex;
-		align-items: center;
-		gap: 20px;
+	--frame: min(100vw - 2.5rem, 960px);
+	// 名前の文字の大きさ
+	--name-size: min(var(--frame) / 4.12, 40svh);
+	// 餅と名前の間隔。名前の文字の大きさに対する割合
+	--gap: 0.1;
+	// 縦長の画面で、餅と名前の間に置く肩書きの高さ
+	--role-row: 0rem;
+	// 下端の矢印に使う高さ
+	--cue-space: 5.5rem;
+	--mochi-width: min(
+		var(--frame) * 0.25,
+		(
+				100svh - var(--name-size) * (0.74 + var(--gap)) - var(--cue-space) -
+					1.5rem
+			) *
+			1.106
+	);
+	// 餅と名前をまとめて上下中央に置いたときの、名前の下の余白
+	--foot: max(
+		var(--cue-space),
+		(
+				100svh - var(--mochi-width) /
+					1.106 - var(--role-row) - var(--name-size) * (0.74 + var(--gap))
+			) /
+			2
+	);
+	--name-top: calc(var(--name-size) * 0.74 + var(--foot));
+
+	position: relative;
+	height: 100svh;
+	min-height: 19rem;
+	overflow: hidden;
+	background-color: $color-key-visual;
+
+	@media (max-aspect-ratio: 1/1) {
+		--role-row: 4rem;
+		--gap: 0;
+		--mochi-width: min(
+			var(--frame) * 0.44,
+			15rem,
+			(
+					100svh - var(--name-size) *
+						0.74 - var(--role-row) - var(--cue-space) - 1.5rem
+				) *
+				1.106
+		);
 	}
 
-	&__photo {
-		flex-shrink: 0;
-		width: 112px;
-		height: 112px;
-		border-radius: 50%;
-		overflow: hidden;
-		background-color: $color-bg-alt;
-
-		img {
-			width: 100%;
-			height: 100%;
-			object-fit: cover;
-		}
+	&__name,
+	&__role {
+		position: absolute;
+		left: 50%;
+		width: var(--frame);
+		translate: -50% 0;
+		font-weight: 700;
+		white-space: nowrap;
 	}
 
 	&__name {
-		font-size: 22px;
-		font-weight: 700;
-		line-height: 1.5;
+		bottom: var(--foot);
+		font-size: var(--name-size);
+		line-height: 0.74;
+	}
+
+	&__letters {
+		display: flex;
+		justify-content: space-between;
+	}
+
+	&__letter {
+		display: inline-block;
 	}
 
 	&__role {
-		color: $color-note;
+		bottom: calc(var(--name-top) + 1rem);
+		font-size: 1.0625rem;
+		line-height: 1.4;
 	}
 
-	&__headline {
-		margin-top: 32px;
+	&__mochi {
+		position: absolute;
+		z-index: 1;
+		bottom: calc(
+			var(--name-top) + var(--role-row) + var(--name-size) * var(--gap)
+		);
+		left: 50%;
+		width: var(--mochi-width);
+		translate: -50% 0;
+
+		img {
+			width: 100%;
+			height: auto;
+			transform-origin: 40% 100%;
+		}
 	}
 
-	&__summary {
-		margin-top: 20px;
-	}
+	&__cue {
+		@include focus-ring;
+		position: absolute;
+		bottom: 1rem;
+		left: 50%;
+		display: grid;
+		place-items: center;
+		width: 3.5rem;
+		height: 3.5rem;
+		translate: -50% 0;
 
-	&__cta {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 12px;
-		margin-top: 32px;
-
-		.button {
-			@include sp {
-				flex: 1 1 140px;
-				padding: 0 12px;
-			}
+		svg {
+			width: 2rem;
+			height: 2rem;
+			fill: none;
+			stroke: currentColor;
+			stroke-width: 2.5;
+			stroke-linecap: round;
+			stroke-linejoin: round;
 		}
 	}
 }
