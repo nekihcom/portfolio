@@ -68,12 +68,14 @@ Layout.astro (HTML shell, <head> SEOタグ)
 │   ├── Work        (id="works")   実績のカード
 │   ├── Career      (id="career")  タイムライン + /career への導線
 │   ├── Skills      (id="skills")
-│   └── Blog        (id="blog")    おすすめ記事 + 一覧への導線
+│   └── Blog        (id="blog")    おすすめ記事 + 一覧への導線 ※現在は非表示
 ├── Connect         (id="contact")
 └── SiteFooter
 ```
 
 トップと `/career` は `main.page` の中に `.section`（最大720px。実績のカードだけ `.section--wide` で960px）を並べる。ブログ系ページは `main.wrap.wrap--wide`（最大 `$article-width` = 680px）を使う。
+
+ブログへの導線（ヘッダーの「ブログ」と、トップの `Blog`）は一時的に外している。ブログ系ページは生成しており、URL を直接開けば表示できる。戻すときは `SiteHeader.astro` と `pages/index.astro` のコメントを外す。
 
 `/career` は、プロジェクトのある経歴だけを出す。プロジェクトの開閉は HTML の `details` / `summary` と CSS だけで作り、JS は使わない。先頭の1件だけを最初から開いておく。
 

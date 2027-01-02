@@ -4,7 +4,8 @@ import Hero from '../components/organisms/Hero.astro';
 import Work from '../components/organisms/Work.astro';
 import Career from '../components/organisms/Career.astro';
 import Skills from '../components/organisms/Skills.astro';
-import Blog from '../components/organisms/Blog.astro';
+// ブログへの導線は一時的に外している。戻すときは次の行と下の <Blog />、SiteHeader.astro のリンクを有効にする
+// import Blog from '../components/organisms/Blog.astro';
 ---
 
 <Layout>
@@ -13,6 +14,6 @@ import Blog from '../components/organisms/Blog.astro';
 		<Work />
 		<Career />
 		<Skills />
-		<Blog />
+		{/* <Blog /> */}
 	</main>
 </Layout>
