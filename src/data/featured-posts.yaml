@@ -1,0 +1,7 @@
+# トップの「おすすめ記事」。id は Notion の Slug と一致させる。題名とカテゴリは Notion の値を表示する
+- id: n2132c5c30943
+  order: 1
+- id: ndb09a5f98111
+  order: 2
+- id: nc7a4db579e12
+  order: 3

@@ -1,0 +1,19 @@
+---
+interface Props {
+	text: string;
+}
+
+const { text } = Astro.props;
+
+// ブラウザの文節判定（word-break: auto-phrase）が単語の途中で区切ってしまう語。ここに足すと改行されなくなる
+const UNBREAKABLE = /(お問い合わせページ用の?)/;
+
+// 区切りに使った語は、split の結果の奇数番目に入る
+const parts = text.split(UNBREAKABLE);
+---
+
+{
+	parts.map((part, index) =>
+		index % 2 === 1 ? <span class="phrase">{part}</span> : part,
+	)
+}

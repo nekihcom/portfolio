@@ -1,0 +1,71 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+// キーボードでフォーカスしたときだけ画面内に出す
+.skip-link {
+	position: absolute;
+	top: -80px;
+	left: $gutter;
+	z-index: 2;
+
+	&:focus-within {
+		top: 8px;
+	}
+}
+
+.site-header {
+	@include page-text;
+	border-bottom: 1px solid $color-border;
+
+	&__inner {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		max-width: $content-width + $gutter * 2;
+		margin: 0 auto;
+		padding: 10px $gutter;
+	}
+
+	&__name {
+		@include focus-ring;
+		display: inline-flex;
+		align-items: center;
+		min-height: 44px;
+		font-size: 18px;
+		font-weight: 700;
+	}
+
+	// リンクの左右の余白の分だけ外に出し、文字の右端を本文の右端にそろえる
+	&__nav {
+		display: flex;
+		margin-right: -10px;
+
+		@include sp {
+			margin-right: -6px;
+		}
+	}
+
+	&__link {
+		@include focus-ring;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		min-width: 44px;
+		min-height: 44px;
+		padding: 0 10px;
+		font-size: 15px;
+		white-space: nowrap;
+
+		&:hover,
+		&[aria-current] {
+			color: $color-primary;
+			text-decoration: underline;
+			text-decoration-thickness: 2px;
+			text-underline-offset: 8px;
+		}
+
+		@include sp {
+			padding: 0 6px;
+		}
+	}
+}

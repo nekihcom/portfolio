@@ -1,6 +1,5 @@
 ---
 import { getCollection } from 'astro:content';
-import SectionLabel from '../atoms/SectionLabel.astro';
 import SocialLink from '../molecules/SocialLink.astro';
 
 const socialLinks = (await getCollection('socialLinks')).sort(
@@ -8,13 +7,13 @@ const socialLinks = (await getCollection('socialLinks')).sort(
 );
 ---
 
-<section id="contact" class="connect">
+<section id="contact" class="connect" aria-labelledby="contact-heading">
 	<div class="connect__inner">
-		<SectionLabel text="CONNECT" />
-		<ul class="connect__social">
+		<h2 id="contact-heading" class="section-heading">連絡先</h2>
+		<ul class="connect__list">
 			{
-				socialLinks.map((link, index) => (
-					<li class="reveal" style={`transition-delay: ${index * 80}ms`}>
+				socialLinks.map((link) => (
+					<li>
 						<SocialLink link={link.data} />
 					</li>
 				))

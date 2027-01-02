@@ -1,8 +1,9 @@
 @use 'variables' as *;
 
 .footer {
-	padding: 0 0 96px;
+	padding: 24px;
 	text-align: center;
-	font-size: 13px;
-	color: $color-text-muted;
+	font-size: 14px;
+	line-height: 1.8;
+	color: $color-note;
 }

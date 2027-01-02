@@ -1,16 +1,21 @@
 ---
-import Button from '../atoms/Button.astro';
-import Icon from '../atoms/Icon.astro';
 import type { CollectionEntry } from 'astro:content';
+import { isExternalLink } from '../../lib/link';
 
 interface Props {
 	link: CollectionEntry<'socialLinks'>['data'];
 }
 
 const { link } = Astro.props;
+const external = isExternalLink(link.href);
 ---
 
-<Button href={link.href} variant="pill">
-	<Icon name={link.icon} />
-	<span>{link.label}</span>
-</Button>
+<a
+	href={link.href}
+	class="social-link"
+	target={external ? '_blank' : undefined}
+	rel={external ? 'noopener noreferrer' : undefined}
+>
+	<span class="social-link__label">{link.label}</span>
+	<span class="social-link__note">{link.note}</span>
+</a>

@@ -4,7 +4,6 @@ import SectionLabel from '../../components/atoms/SectionLabel.astro';
 import Icon from '../../components/atoms/Icon.astro';
 import CategoryNav from '../../components/molecules/CategoryNav.astro';
 import PostList from '../../components/organisms/PostList.astro';
-import SiteFooter from '../../components/organisms/SiteFooter.astro';
 import { getCategories, getPosts } from '../../lib/blog';
 
 const [posts, categories] = await Promise.all([getPosts(), getCategories()]);
@@ -16,7 +15,7 @@ const [posts, categories] = await Promise.all([getPosts(), getCategories()]);
 	path="/blog"
 	ogType="website"
 >
-	<main class="wrap wrap--wide">
+	<main id="main" class="wrap wrap--wide">
 		<section class="blog-index">
 			<a href="/" class="back-link">
 				<Icon name="arrow-left" />
@@ -30,5 +29,4 @@ const [posts, categories] = await Promise.all([getPosts(), getCategories()]);
 			</div>
 		</section>
 	</main>
-	<SiteFooter />
 </Layout>
