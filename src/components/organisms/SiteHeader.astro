@@ -7,7 +7,8 @@ const profile = profileEntry!.data;
 
 const links = [
 	{ label: '実績', href: '/#works' },
-	{ label: '経歴', href: '/career' },
+	// 配下のページへの導線は一時的に外している。戻すときは href を '/career' にする
+	{ label: '経歴', href: '/#career' },
 	// ブログへの導線は一時的に外している。戻すときは次の行と pages/index.astro の Blog を有効にする
 	// { label: 'ブログ', href: '/blog' },
 	// 連絡先はどのページにもあるため、開いているページの中で移動する

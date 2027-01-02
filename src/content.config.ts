@@ -59,10 +59,12 @@ const works = defineCollection({
 		description: z.string(),
 		meta: z.string(),
 		stack: z.array(z.string()),
-		link: z.object({
-			label: z.string(),
-			href: z.string(),
-		}),
+		link: z
+			.object({
+				label: z.string(),
+				href: z.string(),
+			})
+			.optional(),
 	}),
 });
 

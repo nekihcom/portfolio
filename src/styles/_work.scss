@@ -21,7 +21,7 @@
 	display: flex;
 	flex-direction: column;
 	gap: 16px;
-	padding: 28px 24px 16px;
+	padding: 28px 24px;
 
 	&__title {
 		font-size: 18px;
@@ -36,7 +36,8 @@
 
 	// 高さの違うカードが並んでも、リンクの位置を下端でそろえる
 	&__footer {
-		margin-top: auto;
+		// リンクは上下に余白を持つため、その分だけカードの下の余白を詰める
+		margin: auto 0 -12px;
 		padding-top: 8px;
 		border-top: 1px solid $color-border;
 	}

@@ -9,7 +9,8 @@ interface Props {
 }
 
 const { work } = Astro.props;
-const external = isExternalLink(work.link.href);
+const { link } = work;
+const external = link !== undefined && isExternalLink(link.href);
 ---
 
 <article class="work-card">
@@ -17,14 +18,18 @@ const external = isExternalLink(work.link.href);
 	<p><PhraseText text={work.description} /></p>
 	<p class="work-card__meta">{work.meta}</p>
 	<TagList items={work.stack} label="使用技術" />
-	<div class="work-card__footer">
-		<a
-			href={work.link.href}
-			class="text-link"
-			target={external ? '_blank' : undefined}
-			rel={external ? 'noopener noreferrer' : undefined}
-		>
-			{work.link.label}
-		</a>
-	</div>
+	{
+		link && (
+			<div class="work-card__footer">
+				<a
+					href={link.href}
+					class="text-link"
+					target={external ? '_blank' : undefined}
+					rel={external ? 'noopener noreferrer' : undefined}
+				>
+					{link.label}
+				</a>
+			</div>
+		)
+	}
 </article>

@@ -66,7 +66,7 @@ Layout.astro (HTML shell, <head> SEOタグ)
 ├── main#main.page  index.astro の中身
 │   ├── Hero
 │   ├── Work        (id="works")   実績のカード
-│   ├── Career      (id="career")  タイムライン + /career への導線
+│   ├── Career      (id="career")  タイムライン（/career への導線は現在は非表示）
 │   ├── Skills      (id="skills")
 │   └── Blog        (id="blog")    おすすめ記事 + 一覧への導線 ※現在は非表示
 ├── Connect         (id="contact")
@@ -75,7 +75,7 @@ Layout.astro (HTML shell, <head> SEOタグ)
 
 トップと `/career` は `main.page` の中に `.section`（最大720px。実績のカードだけ `.section--wide` で960px）を並べる。ブログ系ページは `main.wrap.wrap--wide`（最大 `$article-width` = 680px）を使う。
 
-ブログへの導線（ヘッダーの「ブログ」と、トップの `Blog`）は一時的に外している。ブログ系ページは生成しており、URL を直接開けば表示できる。戻すときは `SiteHeader.astro` と `pages/index.astro` のコメントを外す。
+トップから配下のページ（`/career` とブログ系ページ）への導線は、すべて一時的に外している。ヘッダーの「経歴」はトップ内の `#career` に移動する。配下のページは生成しており、URL を直接開けば表示できる。戻すときは `SiteHeader.astro`・`Career.astro`・`pages/index.astro`・`data/works.yaml` のコメントに従う。
 
 `/career` は、プロジェクトのある経歴だけを出す。プロジェクトの開閉は HTML の `details` / `summary` と CSS だけで作り、JS は使わない。先頭の1件だけを最初から開いておく。
 
@@ -121,7 +121,7 @@ Props型は各コンポーネントで `CollectionEntry<'xxx'>['data']` を参�
 | `skills`        | `data/skills.yaml`                            | order / label / items（技術名の配列）                                                                                              | Skills                                    |
 | `career`        | `data/career.yaml`                            | order / period / role（省略可） / org                                                                                              | Career, `/career`                         |
 | `projects`      | `content/projects/*.md`                       | career（`career` への reference） / order / title / summary / period・role・scale・stack（省略可）+ Markdown 本文。id はファイル名 | `/career`                                 |
-| `works`         | `data/works.yaml`                             | order / title / description / meta / stack / link（label・href）                                                                   | Work                                      |
+| `works`         | `data/works.yaml`                             | order / title / description / meta / stack / link（label・href。省略可）                                                           | Work                                      |
 | `socialLinks`   | `data/social.yaml`                            | order / label / href / note（補足）                                                                                                | Connect                                   |
 | `blog`          | Notion データソース（`lib/notion/loader.ts`） | title / category / description / publishedAt / updatedAt。id は Slug                                                               | ブログ系ページ, Blog                      |
 | `categories`    | `data/categories.yaml`                        | order / label。id は Notion の Category の選択肢名                                                                                 | ブログ系ページ, Blog                      |

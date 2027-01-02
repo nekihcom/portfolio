@@ -12,5 +12,6 @@ const career = (await getCollection('career')).sort(
 	<ol class="timeline">
 		{career.map((entry) => <TimelineItem entry={entry.data} />)}
 	</ol>
-	<a href="/career" class="text-link">経歴を詳しく見る</a>
+	{/* 配下のページへの導線は一時的に外している。戻すときは次の行を有効にする */}
+	{/* <a href="/career" class="text-link">経歴を詳しく見る</a> */}
 </section>
