@@ -38,7 +38,7 @@ repo/
 │   │   └── notion/          # Notion 連携（環境変数・ローダー・画像保存）
 │   ├── pages/
 │   │   ├── index.astro      # トップページ
-│   │   ├── career/          # 経歴の詳細ページ
+│   │   ├── _career/         # 経歴の詳細ページ（未公開。開発サーバーでだけ表示）
 │   │   └── blog/            # ブログ一覧・記事詳細・カテゴリ別一覧
 │   └── styles/              # SCSS（変数・mixin・コンポーネント別partial）
 ├── public/notion-images/    # ビルド時にNotionから保存する画像（git管理外）
@@ -55,7 +55,7 @@ repo/
 | ルート                      | ファイル                               | 内容                                                                     |
 | --------------------------- | -------------------------------------- | ------------------------------------------------------------------------ |
 | `/`                         | `pages/index.astro`                    | トップページ                                                             |
-| `/career`                   | `pages/career/index.astro`             | 経歴の詳細。経歴を新しい順に並べ、各経歴のプロジェクトを開閉式で表示する |
+| `/career`                   | `pages/_career/index.astro`            | 経歴の詳細。経歴を新しい順に並べ、各経歴のプロジェクトを開閉式で表示する |
 | `/blog`                     | `pages/blog/index.astro`               | 全記事一覧（公開日の降順）                                               |
 | `/blog/[slug]`              | `pages/blog/[slug].astro`              | 記事詳細。`slug` は Notion の Slug プロパティ                            |
 | `/blog/category/[category]` | `pages/blog/category/[category].astro` | カテゴリ別一覧。`categories.yaml` の定義ごとに生成する                   |
@@ -75,7 +75,7 @@ Layout.astro (HTML shell, <head> SEOタグ)
 
 トップと `/career` は `main.page` の中に `.section`（最大720px。実績のカードだけ `.section--wide` で960px）を並べる。ブログ系ページは `main.wrap.wrap--wide`（最大 `$article-width` = 680px）を使う。
 
-トップから配下のページ（`/career` とブログ系ページ）への導線は、すべて一時的に外している。ヘッダーの「経歴」はトップ内の `#career` に移動する。配下のページは生成しており、URL を直接開けば表示できる。戻すときは `SiteHeader.astro`・`Career.astro`・`pages/index.astro`・`data/works.yaml` のコメントに従う。
+トップから配下のページ（`/career` とブログ系ページ）への導線は、すべて一時的に外している。ヘッダーの「経歴」はトップ内の `#career` に移動する。ブログ系ページは生成しており、URL を直接開けば表示できる。`/career` は未記入の箇所があるため公開せず、`pages/_career/` に置いて開発サーバーでだけ表示する（`astro.config.mjs` の `careerPreview`）。戻すときは `SiteHeader.astro`・`Career.astro`・`pages/index.astro`・`data/works.yaml` のコメントに従う。
 
 `/career` は、プロジェクトのある経歴だけを出す。プロジェクトの開閉は HTML の `details` / `summary` と CSS だけで作り、JS は使わない。先頭の1件だけを最初から開いておく。
 
@@ -127,7 +127,7 @@ Props型は各コンポーネントで `CollectionEntry<'xxx'>['data']` を参�
 | `categories`    | `data/categories.yaml`                        | order / label。id は Notion の Category の選択肢名                                                                                 | ブログ系ページ, Blog                      |
 | `featuredPosts` | `data/featured-posts.yaml`                    | order。id は Notion の Slug                                                                                                        | Blog                                      |
 
-`projects` の `career` は `reference('career')` だが、Astro は存在しない id をログに出すだけでビルドを止めない。そのため `pages/career/index.astro` で `career.yaml` にない経歴を参照するプロジェクトを検出し、ビルドを失敗させる。
+`projects` の `career` は `reference('career')` だが、Astro は存在しない id をログに出すだけでビルドを止めない。そのため `pages/_career/index.astro` で `career.yaml` にない経歴を参照するプロジェクトを検出し、ビルドを失敗させる。
 
 プロジェクトの本文は `####` の見出しで「課題 / 自分の判断と行動 / 結果 / 担当フェーズ」に分ける。未記入の箇所は `<p class="project__todo">[〇〇を記入]</p>` と書くと点線枠で表示される。
 
@@ -203,5 +203,5 @@ HTML の組み立てとリンク先の情報取得は `lib/notion/html.ts` に�
 
 実装調査の過程で確認した、設計上の注意点。リファクタリング対象ではなくドキュメント化のみだが、今後の変更時に踏まえるべき事項として記載する。
 
-1. **`/career` の未記入箇所**: 各プロジェクトの「課題」「自分の判断と行動」「結果」に `[〇〇を記入]` の仮置きが残っている。`main` への push で自動公開されるため、記入が終わるまでマージしない。
+1. **`/career` は未公開**: 各プロジェクトの「課題」「自分の判断と行動」「結果」に `[〇〇を記入]` の仮置きが残っている。記入が終わったら `pages/_career` を `pages/career` に戻し、`astro.config.mjs` の `careerPreview` を消して、トップからの導線を戻す。
 2. **使われていないファイル**: `components/molecules/HeroMetaItem.astro` と `scripts/accordion.ts` は、どこからも読み込まれていない。
