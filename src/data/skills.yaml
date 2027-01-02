@@ -1,22 +1,33 @@
-- id: business
+# 1件を1行で表示する。分類名は画面に出さない
+- id: language
   order: 1
-  label: 業務で使用
   items:
-    - Python
-    - PHP
-    - JavaScript
-    - React
-    - FastAPI
+    - Python (FastAPI)
+    - PHP (Symfony, Laravel)
+    - JavaScript (React, Next.js, jQuery)
+    - TypeScript
+    - SQL
+- id: ai
+  order: 2
+  items:
+    - Vertex AI
+    - Dialogflow CX
     - Strands
-    - Symfony
+- id: cloud
+  order: 3
+  items:
     - AWS
     - Google Cloud
-    - Drupal
-- id: personal
-  order: 2
-  label: 個人開発などで使用
+- id: middleware
+  order: 4
   items:
-    - TypeScript
-    - Astro
-    - Cloudflare
-    - GitHub Actions
+    - MySQL
+    - PostgreSQL
+    - Apache
+    - Docker
+- id: version-control
+  order: 5
+  items:
+    - Git
+    - GitHub
+    - SVN

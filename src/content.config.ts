@@ -7,13 +7,29 @@ const profile = defineCollection({
 	schema: z.object({
 		name: z.string(),
 		role: z.string(),
-		// 文節ごとに分けた見出し。文節の途中で改行させないために配列で持つ
-		headline: z.array(z.string()).min(1),
-		summary: z.string().max(150),
+		position: z.string(),
+		since: z.string(),
+		bio: z.string(),
+		contact: z.object({
+			availability: z.string(),
+			note: z.string().nullish(),
+			buttonLabel: z.string(),
+			buttonNote: z.string().nullish(),
+			email: z.string(),
+		}),
 		seo: z.object({
 			description: z.string(),
 			locale: z.string(),
 		}),
+	}),
+});
+
+const services = defineCollection({
+	loader: file('src/data/services.yaml'),
+	schema: z.object({
+		order: z.number(),
+		title: z.string(),
+		description: z.string(),
 	}),
 });
 
@@ -22,7 +38,8 @@ const career = defineCollection({
 	schema: z.object({
 		order: z.number(),
 		period: z.string(),
-		role: z.string().optional(),
+		// 項目名だけを残して空にすると null になるため、省略と同じ扱いにする
+		role: z.string().nullish(),
 		org: z.string(),
 	}),
 });
@@ -46,7 +63,6 @@ const skills = defineCollection({
 	loader: file('src/data/skills.yaml'),
 	schema: z.object({
 		order: z.number(),
-		label: z.string(),
 		items: z.array(z.string()),
 	}),
 });
@@ -55,27 +71,21 @@ const works = defineCollection({
 	loader: file('src/data/works.yaml'),
 	schema: z.object({
 		order: z.number(),
-		title: z.string(),
-		description: z.string(),
-		meta: z.string(),
+		result: z.string(),
+		name: z.string(),
+		role: z.string(),
 		stack: z.array(z.string()),
-		link: z
-			.object({
-				label: z.string(),
-				href: z.string(),
-			})
-			.optional(),
+		note: z.string().nullish(),
 	}),
 });
 
 const socialLinks = defineCollection({
 	loader: file('src/data/social.yaml'),
 	schema: z.object({
-		id: z.string(),
 		order: z.number(),
 		label: z.string(),
+		icon: z.enum(['github', 'x']),
 		href: z.string(),
-		note: z.string(),
 	}),
 });
 
@@ -109,6 +119,7 @@ const featuredPosts = defineCollection({
 
 export const collections = {
 	profile,
+	services,
 	career,
 	projects,
 	skills,

@@ -1,7 +1,12 @@
 ---
 import { getEntry } from 'astro:content';
-import Button from '../atoms/Button.astro';
 
+interface Props {
+	/** キービジュアルの直後に重ねて置く。隠す・出すは scripts/top-motion.ts で切り替える */
+	overlay?: boolean;
+}
+
+const { overlay = false } = Astro.props;
 const profileEntry = await getEntry('profile', 'default');
 const profile = profileEntry!.data;
 
@@ -9,10 +14,9 @@ const links = [
 	{ label: '実績', href: '/#works' },
 	// 配下のページへの導線は一時的に外している。戻すときは href を '/career' にする
 	{ label: '経歴', href: '/#career' },
+	{ label: '技術スタック', href: '/#skills' },
 	// ブログへの導線は一時的に外している。戻すときは次の行と pages/index.astro の Blog を有効にする
 	// { label: 'ブログ', href: '/blog' },
-	// 連絡先はどのページにもあるため、開いているページの中で移動する
-	{ label: '連絡先', href: '#contact' },
 ];
 
 const path = Astro.url.pathname.replace(/\/$/, '');
@@ -25,12 +29,15 @@ const currentOf = (href: string): 'page' | 'true' | undefined => {
 };
 ---
 
-<div class="skip-link">
-	<Button href="#main" variant="main">本文へ移動</Button>
-</div>
-<header class="site-header">
+<header class:list={['site-header', { 'site-header--overlay': overlay }]}>
 	<div class="site-header__inner">
-		<a href="/" class="site-header__name">{profile.name}</a>
+		{
+			!overlay && (
+				<a href="/" class="site-header__name">
+					{profile.name}
+				</a>
+			)
+		}
 		<nav class="site-header__nav" aria-label="メインメニュー">
 			{
 				links.map(({ label, href }) => (
@@ -43,6 +50,8 @@ const currentOf = (href: string): 'page' | 'true' | undefined => {
 					</a>
 				))
 			}
+			{/* 連絡先はどのページにもあるため、開いているページの中で移動する */}
+			<a href="#contact" class="site-header__contact">連絡先</a>
 		</nav>
 	</div>
 </header>

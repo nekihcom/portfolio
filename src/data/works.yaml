@@ -1,42 +1,30 @@
-- id: ai-agent
-  order: 1
-  title: 金融情報に特化したAIエージェントの構築
-  description: AgentCoreを活用した、金融情報を扱うAIエージェント。
-  meta: リーダー兼メンバー / 4名
-  stack:
-    - Python
-    - Strands
-    - AWS
-    - AgentCore
-  # 配下のページへの導線は一時的に外している。戻すときは次の3行を有効にする
-  # link:
-  #   label: 担当内容を見る
-  #   href: /career
+# result は見出しにする成果、name は案件名
 - id: faq-chatbot
-  order: 2
-  title: FAQチャットボットの構築
-  description: LLMを活用した、お問い合わせページ用のチャットボット。
-  meta: テックマネージャー / 8名
+  order: 1
+  result: 運用にかかる月間費用を最大80%削減
+  name: FAQチャットボットの内製化
+  role: プロジェクトリーダー、8名
   stack:
-    - Python
-    - FastAPI
-    - React
-    - Google Cloud
+    - Python (FastAPI)
+    - TypeScript
+    - JavaScript (React)
+    - Dialogflow CX
     - Vertex AI
-  # 配下のページへの導線は一時的に外している。戻すときは次の3行を有効にする
-  # link:
-  #   label: 担当内容を見る
-  #   href: /career
-- id: claude-dev-watch
-  order: 3
-  title: claude.dev 日本語訳サイト
-  description: 毎日自動で更新し、無料で運用。
-  meta: 個人開発
+    - Google Cloud
+  note: |-
+    他社製パッケージソフトを導入していたが、内製によって運用・委託費の削減に成功。
+    異常監視やLLMによる回答精度の評価を自動化することにより、
+    リプレイス後の運用コスト削減も実現。
+- id: global-sites
+  order: 2
+  result: 6か月で3サイト公開
+  name: 製薬企業の海外法人サイト
+  role: プロジェクトリーダー兼メンバー、3名
   stack:
-    - Python
-    - DeepL API
-    - GitHub Actions
-    - GitHub Pages
-  link:
-    label: サイトを開く
-    href: 'https://nekihcom.github.io/claude-dev-watch/'
+    - Drupal
+    - PHP (Symfony)
+    - JavaScript (jQuery)
+    - AWS
+  note: |-
+    CMSと、CMS内で利用するテーマとデプロイ環境を統一することで短納期で複数サイトを公開することに成功。
+    クライアントと開発チームどちらの運用を統一することでスムーズな立ち上げを実現。

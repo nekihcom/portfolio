@@ -1,23 +1,44 @@
 ---
-import { getCollection } from 'astro:content';
+import { getCollection, getEntry } from 'astro:content';
+import Button from '../atoms/Button.astro';
 import SocialLink from '../molecules/SocialLink.astro';
+import TopicSection from '../molecules/TopicSection.astro';
 
+const profileEntry = await getEntry('profile', 'default');
+const { contact } = profileEntry!.data;
 const socialLinks = (await getCollection('socialLinks')).sort(
 	(a, b) => a.data.order - b.data.order,
 );
 ---
 
-<section id="contact" class="connect" aria-labelledby="contact-heading">
-	<div class="connect__inner">
-		<h2 id="contact-heading" class="section-heading">連絡先</h2>
-		<ul class="connect__list">
-			{
-				socialLinks.map((link) => (
-					<li>
-						<SocialLink link={link.data} />
-					</li>
-				))
-			}
-		</ul>
-	</div>
-</section>
+<TopicSection id="contact" heading="副業・業務委託" compact>
+	<p data-reveal>{contact.availability}</p>
+	{
+		contact.note && (
+			<p class="connect__note free-text" data-reveal set:text={contact.note} />
+		)
+	}
+	<p class="connect__action" data-reveal>
+		<Button href={`mailto:${contact.email}`} variant="main"
+			>{contact.buttonLabel}</Button
+		>
+	</p>
+	{
+		contact.buttonNote && (
+			<p
+				class="connect__button-note free-text"
+				data-reveal
+				set:text={contact.buttonNote}
+			/>
+		)
+	}
+	<ul class="connect__social" data-reveal>
+		{
+			socialLinks.map((link) => (
+				<li>
+					<SocialLink link={link.data} />
+				</li>
+			))
+		}
+	</ul>
+</TopicSection>

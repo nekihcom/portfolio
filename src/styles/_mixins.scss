@@ -12,10 +12,23 @@
 	}
 }
 
+// 見出しと内容を縦に並べる幅
+@mixin single-column {
+	@media (max-width: 52rem) {
+		@content;
+	}
+}
+
+// トップの各セクションとヘッダー・フッターの幅
+@mixin container {
+	width: min(100% - 2.5rem, #{$page-width});
+	margin-inline: auto;
+}
+
 // トップ・経歴詳細と共通部分の本文。ブログ本文の組版に影響しないよう body には付けない
 @mixin page-text {
 	font-size: 16px;
-	line-height: 1.8;
+	line-height: 1.9;
 	word-break: auto-phrase;
 	overflow-wrap: anywhere;
 }

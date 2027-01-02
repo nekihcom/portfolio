@@ -1,0 +1,18 @@
+---
+import { getEntry } from 'astro:content';
+import Avatar from '../atoms/Avatar.astro';
+import profileImage from '../../assets/images/profile.png';
+
+const profileEntry = await getEntry('profile', 'default');
+const profile = profileEntry!.data;
+---
+
+<section id="profile" class="topic topic--profile" aria-label="プロフィール">
+	<Avatar src={profileImage} alt="" />
+	<div>
+		<h2 class="profile__name" data-reveal>{profile.name}</h2>
+		<p data-reveal>{profile.position}</p>
+		<p class="profile__since" data-reveal>{profile.since}</p>
+		<p class="profile__bio free-text" data-reveal set:text={profile.bio} />
+	</div>
+</section>

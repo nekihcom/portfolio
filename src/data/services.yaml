@@ -1,0 +1,8 @@
+- id: development
+  order: 1
+  title: アプリ・プロダクト開発
+  description: AIやLLMを使ったチャットボットやAIエージェントなどのプロダクトや、Webサイト・Webアプリなど、幅広く設計や実装を担当します。
+- id: management
+  order: 2
+  title: プロジェクト推進・管理
+  description: リーダーとして、計画策定や進行・課題等の管理、公開までの開発チームの推進を担当します。

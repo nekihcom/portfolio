@@ -2,51 +2,50 @@
 @use 'mixins' as *;
 
 .connect {
-	@include page-text;
-	margin-top: 96px;
-	padding: 64px $gutter;
-	background-color: $color-primary-tint;
-
-	&__inner {
-		max-width: $content-width;
-		margin: 0 auto;
+	&__note {
+		max-width: 40em;
+		margin-top: 0.5rem;
 	}
 
-	&__list {
-		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
-		gap: 12px;
-		margin-top: 24px;
+	&__action {
+		margin-top: 1.75rem;
+
+		.button {
+			@media (max-width: 600px) {
+				width: 100%;
+			}
+		}
+	}
+
+	&__button-note {
+		max-width: 40em;
+		margin-top: 0.75rem;
+		font-size: 0.9375rem;
+		color: $color-note;
+	}
+
+	// アイコンの左右の余白の分だけ外に出し、左端を文章にそろえる
+	&__social {
+		display: flex;
+		gap: 0.5rem;
+		margin: 1.5rem 0 0 -0.625rem;
 	}
 }
 
 .social-link {
 	@include focus-ring;
-	display: flex;
-	align-items: center;
-	justify-content: space-between;
-	gap: 16px;
-	min-height: 60px;
-	padding: 12px 20px;
-	border: 1px solid $color-border;
-	border-radius: 12px;
-	background-color: $color-surface;
+	display: grid;
+	place-items: center;
+	width: 2.75rem;
+	height: 2.75rem;
+	transition: color $transition-base;
 
 	&:hover {
-		border-color: $color-primary;
-	}
-
-	&:focus-visible {
-		border-radius: 12px;
-	}
-
-	&__label {
-		font-weight: 700;
 		color: $color-primary;
 	}
 
-	&__note {
-		font-size: 14px;
-		color: $color-note;
+	.icon {
+		width: 1.5rem;
+		height: 1.5rem;
 	}
 }

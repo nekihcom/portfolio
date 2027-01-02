@@ -1,9 +1,10 @@
 @use 'variables' as *;
+@use 'mixins' as *;
 
 .footer {
-	padding: 24px;
-	text-align: center;
-	font-size: 14px;
-	line-height: 1.8;
+	@include container;
+	padding-block: 2rem;
+	font-size: 0.875rem;
+	line-height: 1.9;
 	color: $color-note;
 }

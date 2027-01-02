@@ -1,20 +1,11 @@
-- id: x
-  order: 1
-  label: X
-  href: 'https://x.com/nekihcom'
-  note: '@nekihcom'
+# 画面にはアイコンだけを出し、label は読み上げに使う
 - id: github
-  order: 2
+  order: 1
   label: GitHub
+  icon: github
   href: 'https://github.com/nekihcom'
-  note: nekihcom
-- id: linkedin
-  order: 3
-  label: LinkedIn
-  href: 'https://www.linkedin.com/in/masaya-kemmochi-189915225/'
-  note: プロフィールを見る
-- id: email
-  order: 5
-  label: Email
-  href: 'mailto:mchkn.dev@gmail.com'
-  note: メールを送る
+- id: x
+  order: 2
+  label: X
+  icon: x
+  href: 'https://x.com/nekihcom'

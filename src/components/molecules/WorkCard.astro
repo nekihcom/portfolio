@@ -1,35 +1,23 @@
 ---
 import type { CollectionEntry } from 'astro:content';
-import PhraseText from '../atoms/PhraseText.astro';
-import TagList from './TagList.astro';
-import { isExternalLink } from '../../lib/link';
 
 interface Props {
 	work: CollectionEntry<'works'>['data'];
 }
 
 const { work } = Astro.props;
-const { link } = work;
-const external = link !== undefined && isExternalLink(link.href);
 ---
 
-<article class="work-card">
-	<h3 class="work-card__title">{work.title}</h3>
-	<p><PhraseText text={work.description} /></p>
-	<p class="work-card__meta">{work.meta}</p>
-	<TagList items={work.stack} label="使用技術" />
-	{
-		link && (
-			<div class="work-card__footer">
-				<a
-					href={link.href}
-					class="text-link"
-					target={external ? '_blank' : undefined}
-					rel={external ? 'noopener noreferrer' : undefined}
-				>
-					{link.label}
-				</a>
-			</div>
-		)
-	}
+<article data-reveal-group>
+	<h3 class="work__result" data-reveal="wipe">{work.result}</h3>
+	<div class="work__detail">
+		<p class="work__name" data-reveal>{work.name}</p>
+		<p data-reveal>{work.role}</p>
+		<p class="work__stack" data-reveal>{work.stack.join('、')}</p>
+		{
+			work.note && (
+				<p class="work__note free-text" data-reveal set:text={work.note} />
+			)
+		}
+	</div>
 </article>

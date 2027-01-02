@@ -1,28 +1,39 @@
 ---
 import { getEntry } from 'astro:content';
-
-import Avatar from '../atoms/Avatar.astro';
-import profileImage from '../../assets/images/profile.png';
-import Button from '../atoms/Button.astro';
+import { Image } from 'astro:assets';
+import mochiImage from '../../assets/images/mochi.webp';
 
 const profileEntry = await getEntry('profile', 'default');
 const profile = profileEntry!.data;
 ---
 
-<section class="section section--first hero">
-	<div class="hero__profile">
-		<Avatar src={profileImage} alt="" />
-		<div>
-			<p class="hero__name">{profile.name}</p>
-			<p class="hero__role">{profile.role}</p>
-		</div>
-	</div>
-	<h1 class="page-title hero__headline">
-		{profile.headline.map((phrase) => <span class="phrase">{phrase}</span>)}
+<section class="hero">
+	<span class="hero__mochi">
+		<Image
+			src={mochiImage}
+			alt="焼き餅のイラスト"
+			width={480}
+			loading="eager"
+			fetchpriority="high"
+		/>
+	</span>
+	{/* 1文字ずつ動かすために分ける。読み上げには aria-label を使う */}
+	<h1 class="hero__name" aria-label={profile.name}>
+		<span class="hero__letters" aria-hidden="true">
+			{
+				[...profile.name].map((letter, index) => (
+					<span class="hero__letter" style={`--index: ${index}`}>
+						{letter}
+					</span>
+				))
+			}
+		</span>
 	</h1>
-	<p class="hero__summary">{profile.summary}</p>
-	<div class="hero__cta">
-		<Button href="#works" variant="main">実績を見る</Button>
-		<Button href="#contact" variant="sub">連絡する</Button>
-	</div>
+	<p class="hero__role">{profile.role}</p>
+	<a class="hero__cue" href="#profile" aria-label="プロフィールへ進む">
+		<svg viewBox="0 0 24 24" aria-hidden="true">
+			<path d="M5 5l7 6 7-6"></path>
+			<path d="M5 13l7 6 7-6"></path>
+		</svg>
+	</a>
 </section>
